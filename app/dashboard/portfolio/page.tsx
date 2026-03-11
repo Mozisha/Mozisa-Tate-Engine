@@ -1,0 +1,194 @@
+"use client";
+
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Briefcase,
+  Download,
+  FileJson,
+  FileText,
+  CheckCircle2,
+  Clock,
+  Award,
+  TrendingUp,
+} from "lucide-react";
+import {
+  PageTransition,
+  FadeIn,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion";
+
+const portfolioStats = [
+  { label: "Total Rejections", value: "127", icon: TrendingUp, gradient: "from-purple-500 to-violet-600" },
+  { label: "Quality Constraints", value: "42", description: "Score ≥ 7", icon: Award, gradient: "from-amber-500 to-orange-600" },
+  { label: "Mentor Sign-offs", value: "18", icon: CheckCircle2, gradient: "from-emerald-500 to-teal-600" },
+  { label: "Density Score", value: "73%", description: "Rejections / AI Uses", icon: Briefcase, gradient: "from-blue-500 to-indigo-600" },
+];
+
+const portfolioEntries = [
+  {
+    id: "1",
+    constraint: "Always consider M-Pesa/MTN MoMo as primary payment rails in African fintech contexts",
+    recognition: "Output assumed Western banking model",
+    quality_score: 8,
+    mentor_signed: true,
+    tags: ["fintech", "payments"],
+    date: "11 Mar 2026",
+  },
+  {
+    id: "2",
+    constraint: "Include offline-first capabilities for Sub-Saharan deployment contexts",
+    recognition: "Cloud-first architecture ignored connectivity challenges",
+    quality_score: 9,
+    mentor_signed: true,
+    tags: ["architecture", "infrastructure"],
+    date: "10 Mar 2026",
+  },
+  {
+    id: "3",
+    constraint: "Consider load shedding when designing SA infrastructure",
+    recognition: "Power stability assumed for always-on services",
+    quality_score: 9,
+    mentor_signed: true,
+    tags: ["infrastructure", "south-africa"],
+    date: "9 Mar 2026",
+  },
+  {
+    id: "4",
+    constraint: "Apply PPP adjustments for African market pricing",
+    recognition: "USD-only pricing model proposed",
+    quality_score: 8,
+    mentor_signed: false,
+    tags: ["pricing", "business-model"],
+    date: "8 Mar 2026",
+  },
+  {
+    id: "5",
+    constraint: "Default to multilingual support for African-facing products",
+    recognition: "English-only UI for multilingual market",
+    quality_score: 7,
+    mentor_signed: false,
+    tags: ["ux", "localisation"],
+    date: "7 Mar 2026",
+  },
+];
+
+export default function PortfolioPage() {
+  return (
+    <PageTransition>
+      <div className="space-y-6">
+        <FadeIn>
+          <div className="flex items-start justify-between">
+            <div>
+              <h1 className="text-2xl font-semibold">Proof-of-Work Portfolio</h1>
+              <p className="text-muted-foreground text-sm mt-1">
+                Your auditable evidence of human judgment and AI orchestration skill
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Button variant="outline" className="rounded-xl">
+                <FileJson className="h-4 w-4" /> Export JSON
+              </Button>
+              <Button variant="primary" className="rounded-xl shadow-md shadow-primary/20">
+                <FileText className="h-4 w-4" /> Generate PDF
+              </Button>
+            </div>
+          </div>
+        </FadeIn>
+
+        {/* Portfolio Stats */}
+        <StaggerContainer className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {portfolioStats.map((stat) => (
+            <StaggerItem key={stat.label}>
+              <Card className="overflow-hidden rounded-2xl border-0 shadow-[var(--shadow-card)]">
+                <CardContent className="p-5 relative">
+                  <div className="flex items-start justify-between">
+                    <div className="space-y-1">
+                      <p className="text-[13px] text-muted-foreground font-medium">{stat.label}</p>
+                      <p className="text-3xl font-bold tracking-tight">{stat.value}</p>
+                      {stat.description && (
+                        <p className="text-xs text-muted-foreground">{stat.description}</p>
+                      )}
+                    </div>
+                    <div className={`rounded-xl bg-gradient-to-br ${stat.gradient} p-2.5 shadow-lg`}>
+                      <stat.icon className="h-5 w-5 text-white" />
+                    </div>
+                  </div>
+                  {/* Subtle decorative gradient */}
+                  <div className={`absolute -right-4 -bottom-4 h-20 w-20 rounded-full bg-gradient-to-br ${stat.gradient} opacity-[0.04] blur-xl`} />
+                </CardContent>
+              </Card>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+
+        {/* Portfolio Preview */}
+        <FadeIn delay={0.3}>
+          <Card className="rounded-2xl">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <Briefcase className="h-5 w-5 text-primary" />
+                    Portfolio Entries
+                  </CardTitle>
+                  <CardDescription>
+                    High-quality constraints eligible for portfolio inclusion (score ≥ 7)
+                  </CardDescription>
+                </div>
+                <Badge variant="secondary">{portfolioEntries.length} entries</Badge>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <StaggerContainer className="space-y-3">
+                {portfolioEntries.map((entry) => (
+                  <StaggerItem key={entry.id}>
+                    <div
+                      className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300"
+                    >
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <p className="text-sm font-medium">{entry.constraint}</p>
+                        </div>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          {entry.recognition}
+                        </p>
+                        <div className="flex items-center gap-2 mt-2.5 flex-wrap">
+                          {entry.tags.map((tag) => (
+                            <Badge key={tag} variant="secondary" className="text-[11px]">{tag}</Badge>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0 space-y-1.5">
+                        <div className="flex items-center justify-end gap-1">
+                          <div className="h-2 w-2 rounded-full bg-primary" />
+                          <span className="text-[11px] font-semibold text-primary">{entry.quality_score}/10</span>
+                        </div>
+                        <div className="flex items-center gap-1 text-xs justify-end">
+                          {entry.mentor_signed ? (
+                            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800 text-[11px] font-medium">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              Mentor signed
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-muted text-muted-foreground text-[11px] font-medium">
+                              <Clock className="h-3.5 w-3.5" />
+                              Awaiting review
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-muted-foreground">{entry.date}</p>
+                      </div>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            </CardContent>
+          </Card>
+        </FadeIn>
+      </div>
+    </PageTransition>
+  );
+}
