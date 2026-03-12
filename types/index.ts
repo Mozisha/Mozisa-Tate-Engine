@@ -36,6 +36,10 @@ export interface Rejection {
   quality_score: number;
   status: RejectionStatus;
   is_anonymised: boolean;
+  supervisor_id: string | null;
+  review_notes: string | null;
+  months_compressed: number;
+  decision_density_score: number;
 }
 
 export interface Library {
@@ -53,9 +57,81 @@ export interface PortfolioEntry {
   rejection?: Rejection;
 }
 
+export interface Portfolio {
+  id: string;
+  user_id: string;
+  total_months_compressed: number;
+  average_decision_density: number;
+  generated_at: string;
+}
+
 export interface DashboardStats {
   totalRejections: number;
   constraintsEncoded: number;
   reusedConstraints: number;
   qualityScore: number;
+  totalMonthsCompressed: number;
+  averageDecisionDensity: number;
+  completedLoopCycles: number;
+}
+
+export type JudgmentLoopStep =
+  | "intent_statement"
+  | "ai_execution"
+  | "decision_log"
+  | "output_critique"
+  | "supervised_review"
+  | "portfolio_evidence";
+
+export interface JudgmentLoopState {
+  currentStep: JudgmentLoopStep;
+  completedSteps: JudgmentLoopStep[];
+  startedAt: string;
+  lastUpdatedAt: string;
+}
+
+export interface IntentStatement {
+  id: string;
+  user_id: string;
+  org_id: string;
+  title: string;
+  description: string;
+  success_criteria: string;
+  constraints: string;
+  harm_if_wrong: string;
+  created_at: string;
+  status: "draft" | "active" | "completed";
+}
+
+export interface AIExecution {
+  id: string;
+  intent_id: string;
+  user_id: string;
+  ai_model_used: string;
+  prompt_sent: string;
+  output_received: string;
+  executed_at: string;
+}
+
+export interface DecisionLog {
+  id: string;
+  execution_id: string;
+  user_id: string;
+  decision: "accept" | "reject" | "partial";
+  reasoning: string;
+  ai_influence: string;
+  confidence_level: number;
+  logged_at: string;
+}
+
+export interface OutputCritique {
+  id: string;
+  decision_log_id: string;
+  user_id: string;
+  logical_coherence: string;
+  model_assumptions: string;
+  bias_leakage: string;
+  blind_spots: string;
+  constraint_rule: string;
+  created_at: string;
 }

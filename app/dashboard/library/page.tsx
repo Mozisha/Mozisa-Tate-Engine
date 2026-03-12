@@ -2,18 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Search,
-  BookOpen,
-  Users,
-  Building2,
-  Globe,
-  Lock,
-  Copy,
-  ArrowUpRight,
-} from "lucide-react";
+import { Search, BookOpen, Users, Building2, Globe, Lock, Copy, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import {
   PageTransition,
@@ -154,18 +144,24 @@ export default function LibraryPage() {
               <HoverCard>
                 <Card
                   className={`cursor-pointer rounded-2xl border-0 shadow-[var(--shadow-card)] transition-all hover:shadow-[var(--shadow-card-hover)] ${activeLibrary === lib.visibility ? "ring-2 ring-primary/30 shadow-[var(--shadow-card-hover)]" : ""}`}
-                  onClick={() => setActiveLibrary(activeLibrary === lib.visibility ? "all" : lib.visibility)}
+                  onClick={() =>
+                    setActiveLibrary(activeLibrary === lib.visibility ? "all" : lib.visibility)
+                  }
                 >
                   <CardContent className="p-5">
                     <div className="flex items-start justify-between">
-                      <div className={`rounded-xl bg-gradient-to-br ${iconGradients[lib.visibility]} p-2.5 shadow-lg`}>
+                      <div
+                        className={`rounded-xl bg-gradient-to-br ${iconGradients[lib.visibility]} p-2.5 shadow-lg`}
+                      >
                         <lib.icon className="h-5 w-5 text-white" />
                       </div>
                       <Badge variant={visibilityColors[lib.visibility]}>{lib.visibility}</Badge>
                     </div>
                     <h3 className="font-semibold mt-3 text-sm">{lib.name}</h3>
                     <p className="text-xs text-muted-foreground mt-1">{lib.description}</p>
-                    <p className="text-2xl font-bold tracking-tight text-primary mt-2">{lib.constraintCount}</p>
+                    <p className="text-2xl font-bold tracking-tight text-primary mt-2">
+                      {lib.constraintCount}
+                    </p>
                   </CardContent>
                 </Card>
               </HoverCard>
@@ -201,34 +197,48 @@ export default function LibraryPage() {
               <StaggerContainer className="space-y-3">
                 {filtered.map((constraint) => (
                   <StaggerItem key={constraint.id}>
-                    <div
-                      className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300"
-                    >
+                    <div className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300">
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium">{constraint.rule}</p>
                         <div className="flex items-center gap-2 mt-2 flex-wrap">
                           {constraint.tags.map((tag) => (
-                            <Badge key={tag} variant="secondary" className="text-[11px]">{tag}</Badge>
+                            <Badge key={tag} variant="secondary" className="text-[11px]">
+                              {tag}
+                            </Badge>
                           ))}
-                          <Badge variant="outline" className="text-[11px]">{constraint.source}</Badge>
+                          <Badge variant="outline" className="text-[11px]">
+                            {constraint.source}
+                          </Badge>
                         </div>
                       </div>
                       <div className="text-right shrink-0 space-y-1">
                         <div className="flex items-center gap-2 justify-end">
-                          <p className="text-sm font-semibold text-primary">{constraint.uses} uses</p>
+                          <p className="text-sm font-semibold text-primary">
+                            {constraint.uses} uses
+                          </p>
                           <div className="w-16 h-1.5 rounded-full bg-muted overflow-hidden">
                             <div
                               className="h-full rounded-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-500"
-                              style={{ width: `${Math.min((constraint.uses / MAX_USES) * 100, 100)}%` }}
+                              style={{
+                                width: `${Math.min((constraint.uses / MAX_USES) * 100, 100)}%`,
+                              }}
                             />
                           </div>
                         </div>
-                        <p className="text-xs text-muted-foreground">Avg: {constraint.quality_avg}/10</p>
+                        <p className="text-xs text-muted-foreground">
+                          Avg: {constraint.quality_avg}/10
+                        </p>
                         <div className="flex gap-1 justify-end pt-1">
-                          <button className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title="Copy constraint">
+                          <button
+                            className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                            title="Copy constraint"
+                          >
                             <Copy className="h-3.5 w-3.5" />
                           </button>
-                          <button className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title="View details">
+                          <button
+                            className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                            title="View details"
+                          >
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </button>
                         </div>

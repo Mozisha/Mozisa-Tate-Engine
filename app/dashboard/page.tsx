@@ -3,7 +3,14 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { PageTransition, StaggerContainer, StaggerItem, FadeIn, HoverCard, AnimatedNumber } from "@/components/motion";
+import {
+  PageTransition,
+  StaggerContainer,
+  StaggerItem,
+  FadeIn,
+  HoverCard,
+  AnimatedNumber,
+} from "@/components/motion";
 import {
   XCircle,
   BookOpen,
@@ -13,15 +20,61 @@ import {
   Clock,
   Sparkles,
   ArrowUp,
+  Timer,
+  Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 
 const stats = [
-  { label: "Total Rejections", value: "127", change: "+12", trend: "this week", icon: XCircle, gradient: "from-purple-500 to-violet-600" },
-  { label: "Constraints Encoded", value: "98", change: "77%", trend: "encode rate", icon: BookOpen, gradient: "from-emerald-500 to-teal-600" },
-  { label: "Reused Constraints", value: "34", change: "35%", trend: "reuse rate", icon: Repeat, gradient: "from-amber-500 to-orange-600" },
-  { label: "Avg Quality Score", value: "7.4", change: "+0.6", trend: "this month", icon: TrendingUp, gradient: "from-blue-500 to-indigo-600" },
+  {
+    label: "Total Rejections",
+    value: "127",
+    change: "+12",
+    trend: "this week",
+    icon: XCircle,
+    gradient: "from-purple-500 to-violet-600",
+  },
+  {
+    label: "Constraints Encoded",
+    value: "98",
+    change: "77%",
+    trend: "encode rate",
+    icon: BookOpen,
+    gradient: "from-emerald-500 to-teal-600",
+  },
+  {
+    label: "Reused Constraints",
+    value: "34",
+    change: "35%",
+    trend: "reuse rate",
+    icon: Repeat,
+    gradient: "from-amber-500 to-orange-600",
+  },
+  {
+    label: "Avg Quality Score",
+    value: "7.4",
+    change: "+0.6",
+    trend: "this month",
+    icon: TrendingUp,
+    gradient: "from-blue-500 to-indigo-600",
+  },
+  {
+    label: "Months Compressed",
+    value: "4.7",
+    change: "+0.8",
+    trend: "this month",
+    icon: Timer,
+    gradient: "from-rose-500 to-pink-600",
+  },
+  {
+    label: "Decision Density",
+    value: "8.2x",
+    change: "+1.2",
+    trend: "vs baseline",
+    icon: Zap,
+    gradient: "from-cyan-500 to-blue-600",
+  },
 ];
 
 const recentRejections = [
@@ -33,40 +86,59 @@ const recentRejections = [
     ai_model: "Claude Opus 4",
     timestamp: "2 hours ago",
     quality_score: 8,
+    months_compressed: 0.15,
   },
   {
     id: "2",
     recognition: "Generated English-only UI copy for a multilingual market",
-    constraint_rule: "Default to multilingual support (English + local languages) for any African-facing product",
+    constraint_rule:
+      "Default to multilingual support (English + local languages) for any African-facing product",
     tags: ["ux", "localisation", "africa"],
     ai_model: "Gemini 2.5",
     timestamp: "5 hours ago",
     quality_score: 7,
+    months_compressed: 0.12,
   },
   {
     id: "3",
     recognition: "Proposed cloud-first architecture without considering intermittent connectivity",
-    constraint_rule: "Always include offline-first capabilities for Sub-Saharan deployment contexts",
+    constraint_rule:
+      "Always include offline-first capabilities for Sub-Saharan deployment contexts",
     tags: ["architecture", "infrastructure", "africa"],
     ai_model: "GPT-4o",
     timestamp: "1 day ago",
     quality_score: 9,
+    months_compressed: 0.18,
   },
   {
     id: "4",
     recognition: "Compliance advice referenced EU GDPR only, missing POPIA requirements",
-    constraint_rule: "Include South Africa's POPIA and relevant African data protection frameworks in all compliance outputs",
+    constraint_rule:
+      "Include South Africa's POPIA and relevant African data protection frameworks in all compliance outputs",
     tags: ["compliance", "privacy", "south-africa"],
     ai_model: "Claude Sonnet 4",
     timestamp: "1 day ago",
     quality_score: 6,
+    months_compressed: 0.1,
   },
 ];
 
 const topConstraints = [
-  { rule: "Always consider mobile money as primary payment infrastructure in African fintech contexts", uses: 12, tags: ["fintech", "payments"] },
-  { rule: "Include offline-first capabilities for Sub-Saharan deployment contexts", uses: 9, tags: ["architecture", "infrastructure"] },
-  { rule: "Default to multilingual support for African-facing products", uses: 7, tags: ["ux", "localisation"] },
+  {
+    rule: "Always consider mobile money as primary payment infrastructure in African fintech contexts",
+    uses: 12,
+    tags: ["fintech", "payments"],
+  },
+  {
+    rule: "Include offline-first capabilities for Sub-Saharan deployment contexts",
+    uses: 9,
+    tags: ["architecture", "infrastructure"],
+  },
+  {
+    rule: "Default to multilingual support for African-facing products",
+    uses: 7,
+    tags: ["ux", "localisation"],
+  },
 ];
 
 export default function DashboardPage() {
@@ -88,13 +160,15 @@ export default function DashboardPage() {
           </div>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Sparkles className="h-4 w-4 text-primary" />
-            <span className="font-medium">Taste bar: <span className="text-primary">Level 3</span></span>
+            <span className="font-medium">
+              Taste bar: <span className="text-primary">Level 3</span>
+            </span>
           </div>
         </div>
       </FadeIn>
 
       {/* Stats Grid */}
-      <StaggerContainer className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <StaggerContainer className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => (
           <StaggerItem key={stat.label}>
             <HoverCard>
@@ -114,18 +188,58 @@ export default function DashboardPage() {
                         <span className="text-muted-foreground">{stat.trend}</span>
                       </div>
                     </div>
-                    <div className={`rounded-xl bg-gradient-to-br ${stat.gradient} p-2.5 shadow-lg`}>
+                    <div
+                      className={`rounded-xl bg-gradient-to-br ${stat.gradient} p-2.5 shadow-lg`}
+                    >
                       <stat.icon className="h-5 w-5 text-white" />
                     </div>
                   </div>
                   {/* Subtle decorative gradient */}
-                  <div className={`absolute -right-4 -bottom-4 h-20 w-20 rounded-full bg-gradient-to-br ${stat.gradient} opacity-[0.04] blur-xl`} />
+                  <div
+                    className={`absolute -right-4 -bottom-4 h-20 w-20 rounded-full bg-gradient-to-br ${stat.gradient} opacity-[0.04] blur-xl`}
+                  />
                 </CardContent>
               </Card>
             </HoverCard>
           </StaggerItem>
         ))}
       </StaggerContainer>
+
+      {/* Experience Compression Summary */}
+      <FadeIn delay={0.15}>
+        <Card className="overflow-hidden border-0 shadow-[var(--shadow-card)]">
+          <CardContent className="p-5">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <div className="rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 p-2.5 shadow-lg">
+                  <Timer className="h-5 w-5 text-white" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold">Experience Compression</p>
+                  <p className="text-xs text-muted-foreground">
+                    Junior experience months compressed through AI judgment
+                  </p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className="text-2xl font-bold text-primary">4.7</p>
+                <p className="text-xs text-muted-foreground">of 18 months</p>
+              </div>
+            </div>
+            <div className="h-3 rounded-full bg-muted overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-rose-500 to-pink-600 transition-all"
+                style={{ width: `${(4.7 / 18) * 100}%` }}
+              />
+            </div>
+            <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
+              <span>0 months</span>
+              <span className="font-medium text-primary">26% of target</span>
+              <span>18 months</span>
+            </div>
+          </CardContent>
+        </Card>
+      </FadeIn>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Recent Rejections */}
@@ -160,19 +274,29 @@ export default function DashboardPage() {
                           </p>
                           <div className="flex items-center gap-1.5 mt-3">
                             {rejection.tags.map((tag) => (
-                              <Badge key={tag} variant="secondary" className="text-[11px]">{tag}</Badge>
+                              <Badge key={tag} variant="secondary" className="text-[11px]">
+                                {tag}
+                              </Badge>
                             ))}
                           </div>
                         </div>
                         <div className="text-right shrink-0 space-y-1.5">
-                          <Badge variant="outline" className="text-[11px] font-normal">{rejection.ai_model}</Badge>
+                          <Badge variant="outline" className="text-[11px] font-normal">
+                            {rejection.ai_model}
+                          </Badge>
                           <div className="flex items-center gap-1 text-[11px] text-muted-foreground justify-end">
                             <Clock className="h-3 w-3" />
                             {rejection.timestamp}
                           </div>
                           <div className="flex items-center justify-end gap-1">
                             <div className="h-2 w-2 rounded-full bg-primary" />
-                            <span className="text-[11px] font-semibold text-primary">{rejection.quality_score}/10</span>
+                            <span className="text-[11px] font-semibold text-primary">
+                              {rejection.quality_score}/10
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-end gap-1 text-[11px] text-rose-600 font-medium">
+                            <Timer className="h-3 w-3" />
+                            {rejection.months_compressed}mo
                           </div>
                         </div>
                       </div>
@@ -196,16 +320,23 @@ export default function DashboardPage() {
                 {topConstraints.map((constraint, i) => (
                   <StaggerItem key={i}>
                     <div className="group space-y-2.5">
-                      <p className="text-sm font-medium leading-relaxed group-hover:text-primary transition-colors cursor-pointer">{constraint.rule}</p>
+                      <p className="text-sm font-medium leading-relaxed group-hover:text-primary transition-colors cursor-pointer">
+                        {constraint.rule}
+                      </p>
                       <div className="flex items-center justify-between">
                         <div className="flex gap-1.5">
                           {constraint.tags.map((tag) => (
-                            <Badge key={tag} variant="secondary" className="text-[11px]">{tag}</Badge>
+                            <Badge key={tag} variant="secondary" className="text-[11px]">
+                              {tag}
+                            </Badge>
                           ))}
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="h-1.5 w-8 rounded-full bg-muted overflow-hidden">
-                            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(constraint.uses / 12) * 100}%` }} />
+                            <div
+                              className="h-full rounded-full bg-primary transition-all"
+                              style={{ width: `${(constraint.uses / 12) * 100}%` }}
+                            />
                           </div>
                           <span className="text-[11px] text-muted-foreground font-semibold whitespace-nowrap">
                             {constraint.uses} uses
@@ -233,7 +364,10 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="relative">
-            <StaggerContainer staggerDelay={0.08} className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+            <StaggerContainer
+              staggerDelay={0.08}
+              className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6"
+            >
               {[
                 { step: "Intent Statements", count: 14, color: "from-purple-500 to-violet-600" },
                 { step: "AI Executions", count: 23, color: "from-blue-500 to-cyan-500" },
@@ -244,14 +378,20 @@ export default function DashboardPage() {
               ].map((item, i) => (
                 <StaggerItem key={item.step}>
                   <div className="text-center group cursor-pointer">
-                    <div className={`mx-auto h-14 w-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                    <div
+                      className={`mx-auto h-14 w-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                    >
                       <AnimatedNumber value={String(item.count)} />
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-2.5 font-medium leading-tight">{item.step}</p>
+                    <p className="text-[11px] text-muted-foreground mt-2.5 font-medium leading-tight">
+                      {item.step}
+                    </p>
                     {/* Connector line */}
                     {i < 5 && (
-                      <div className="hidden lg:block absolute top-1/2 -translate-y-1/2" style={{ left: `${(i + 1) * (100 / 6)}%`, width: '2%' }}>
-                      </div>
+                      <div
+                        className="hidden lg:block absolute top-1/2 -translate-y-1/2"
+                        style={{ left: `${(i + 1) * (100 / 6)}%`, width: "2%" }}
+                      ></div>
                     )}
                   </div>
                 </StaggerItem>

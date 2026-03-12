@@ -5,37 +5,58 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Briefcase,
-  Download,
   FileJson,
   FileText,
   CheckCircle2,
   Clock,
   Award,
   TrendingUp,
+  Timer,
+  Zap,
 } from "lucide-react";
-import {
-  PageTransition,
-  FadeIn,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/motion";
+import { PageTransition, FadeIn, StaggerContainer, StaggerItem } from "@/components/motion";
 
 const portfolioStats = [
-  { label: "Total Rejections", value: "127", icon: TrendingUp, gradient: "from-purple-500 to-violet-600" },
-  { label: "Quality Constraints", value: "42", description: "Score ≥ 7", icon: Award, gradient: "from-amber-500 to-orange-600" },
-  { label: "Mentor Sign-offs", value: "18", icon: CheckCircle2, gradient: "from-emerald-500 to-teal-600" },
-  { label: "Density Score", value: "73%", description: "Rejections / AI Uses", icon: Briefcase, gradient: "from-blue-500 to-indigo-600" },
+  {
+    label: "Months Compressed",
+    value: "4.7",
+    description: "of junior experience",
+    icon: Timer,
+    gradient: "from-rose-500 to-pink-600",
+  },
+  {
+    label: "Avg Decision Density",
+    value: "8.2x",
+    description: "vs baseline",
+    icon: Zap,
+    gradient: "from-cyan-500 to-blue-600",
+  },
+  {
+    label: "Completed Loop Cycles",
+    value: "42",
+    description: "Full 6-step loops",
+    icon: TrendingUp,
+    gradient: "from-purple-500 to-violet-600",
+  },
+  {
+    label: "Mentor Sign-offs",
+    value: "18",
+    icon: CheckCircle2,
+    gradient: "from-emerald-500 to-teal-600",
+  },
 ];
 
 const portfolioEntries = [
   {
     id: "1",
-    constraint: "Always consider M-Pesa/MTN MoMo as primary payment rails in African fintech contexts",
+    constraint:
+      "Always consider M-Pesa/MTN MoMo as primary payment rails in African fintech contexts",
     recognition: "Output assumed Western banking model",
     quality_score: 8,
     mentor_signed: true,
     tags: ["fintech", "payments"],
     date: "11 Mar 2026",
+    months_compressed: 0.15,
   },
   {
     id: "2",
@@ -45,6 +66,7 @@ const portfolioEntries = [
     mentor_signed: true,
     tags: ["architecture", "infrastructure"],
     date: "10 Mar 2026",
+    months_compressed: 0.18,
   },
   {
     id: "3",
@@ -54,6 +76,7 @@ const portfolioEntries = [
     mentor_signed: true,
     tags: ["infrastructure", "south-africa"],
     date: "9 Mar 2026",
+    months_compressed: 0.2,
   },
   {
     id: "4",
@@ -63,6 +86,7 @@ const portfolioEntries = [
     mentor_signed: false,
     tags: ["pricing", "business-model"],
     date: "8 Mar 2026",
+    months_compressed: 0.14,
   },
   {
     id: "5",
@@ -72,6 +96,7 @@ const portfolioEntries = [
     mentor_signed: false,
     tags: ["ux", "localisation"],
     date: "7 Mar 2026",
+    months_compressed: 0.12,
   },
 ];
 
@@ -84,7 +109,7 @@ export default function PortfolioPage() {
             <div>
               <h1 className="text-2xl font-semibold">Proof-of-Work Portfolio</h1>
               <p className="text-muted-foreground text-sm mt-1">
-                Your auditable evidence of human judgment and AI orchestration skill
+                Your auditable evidence of compressed experience and AI orchestration skill
               </p>
             </div>
             <div className="flex gap-2">
@@ -112,17 +137,57 @@ export default function PortfolioPage() {
                         <p className="text-xs text-muted-foreground">{stat.description}</p>
                       )}
                     </div>
-                    <div className={`rounded-xl bg-gradient-to-br ${stat.gradient} p-2.5 shadow-lg`}>
+                    <div
+                      className={`rounded-xl bg-gradient-to-br ${stat.gradient} p-2.5 shadow-lg`}
+                    >
                       <stat.icon className="h-5 w-5 text-white" />
                     </div>
                   </div>
                   {/* Subtle decorative gradient */}
-                  <div className={`absolute -right-4 -bottom-4 h-20 w-20 rounded-full bg-gradient-to-br ${stat.gradient} opacity-[0.04] blur-xl`} />
+                  <div
+                    className={`absolute -right-4 -bottom-4 h-20 w-20 rounded-full bg-gradient-to-br ${stat.gradient} opacity-[0.04] blur-xl`}
+                  />
                 </CardContent>
               </Card>
             </StaggerItem>
           ))}
         </StaggerContainer>
+
+        {/* Experience Compression Summary */}
+        <FadeIn delay={0.25}>
+          <Card className="overflow-hidden rounded-2xl border-0 shadow-[var(--shadow-card)]">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 p-3 shadow-lg">
+                    <Timer className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <p className="text-lg font-semibold">Experience Compression Summary</p>
+                    <p className="text-sm text-muted-foreground">
+                      Months of junior experience compressed through structured AI judgment
+                    </p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <p className="text-3xl font-bold text-primary">4.7</p>
+                  <p className="text-sm text-muted-foreground">of 18 months target</p>
+                </div>
+              </div>
+              <div className="h-4 rounded-full bg-muted overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-rose-500 to-pink-600 transition-all"
+                  style={{ width: `${(4.7 / 18) * 100}%` }}
+                />
+              </div>
+              <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
+                <span>0 months</span>
+                <span className="font-medium text-primary">26% of 18-month target</span>
+                <span>18 months</span>
+              </div>
+            </CardContent>
+          </Card>
+        </FadeIn>
 
         {/* Portfolio Preview */}
         <FadeIn delay={0.3}>
@@ -145,26 +210,30 @@ export default function PortfolioPage() {
               <StaggerContainer className="space-y-3">
                 {portfolioEntries.map((entry) => (
                   <StaggerItem key={entry.id}>
-                    <div
-                      className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300"
-                    >
+                    <div className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
                           <p className="text-sm font-medium">{entry.constraint}</p>
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          {entry.recognition}
-                        </p>
+                        <p className="text-sm text-muted-foreground mt-1">{entry.recognition}</p>
                         <div className="flex items-center gap-2 mt-2.5 flex-wrap">
                           {entry.tags.map((tag) => (
-                            <Badge key={tag} variant="secondary" className="text-[11px]">{tag}</Badge>
+                            <Badge key={tag} variant="secondary" className="text-[11px]">
+                              {tag}
+                            </Badge>
                           ))}
                         </div>
                       </div>
                       <div className="text-right shrink-0 space-y-1.5">
                         <div className="flex items-center justify-end gap-1">
                           <div className="h-2 w-2 rounded-full bg-primary" />
-                          <span className="text-[11px] font-semibold text-primary">{entry.quality_score}/10</span>
+                          <span className="text-[11px] font-semibold text-primary">
+                            {entry.quality_score}/10
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-end gap-1 text-[11px] text-rose-600 font-medium">
+                          <Timer className="h-3 w-3" />
+                          {entry.months_compressed}mo
                         </div>
                         <div className="flex items-center gap-1 text-xs justify-end">
                           {entry.mentor_signed ? (

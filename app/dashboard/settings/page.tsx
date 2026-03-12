@@ -5,14 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { PageTransition, FadeIn } from "@/components/motion";
-import {
-  User,
-  Building2,
-  Shield,
-  Bell,
-  Link as LinkIcon,
-  Key,
-} from "lucide-react";
+import { User, Building2, Shield, Link as LinkIcon, Key } from "lucide-react";
 
 export default function SettingsPage() {
   return (
@@ -55,10 +48,18 @@ export default function SettingsPage() {
                 <label className="block text-sm font-medium mb-1.5">Role</label>
                 <div className="flex items-center gap-2">
                   <Badge variant="primary">Student</Badge>
-                  <span className="text-xs text-muted-foreground">Assigned by your organisation admin</span>
+                  <span className="text-xs text-muted-foreground">
+                    Assigned by your organisation admin
+                  </span>
                 </div>
               </div>
-              <Button variant="primary" size="sm" className="rounded-xl shadow-md shadow-primary/20">Save Changes</Button>
+              <Button
+                variant="primary"
+                size="sm"
+                className="rounded-xl shadow-md shadow-primary/20"
+              >
+                Save Changes
+              </Button>
             </CardContent>
           </Card>
         </FadeIn>
@@ -83,7 +84,9 @@ export default function SettingsPage() {
                 <Badge variant="secondary">university</Badge>
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1.5">Default Library Visibility</label>
+                <label className="block text-sm font-medium mb-1.5">
+                  Default Library Visibility
+                </label>
                 <select className="flex h-10 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm">
                   <option value="personal">Personal (only you)</option>
                   <option value="cohort">Cohort (your class/group)</option>
@@ -112,13 +115,17 @@ export default function SettingsPage() {
                 <div>
                   <p className="text-sm font-medium">Enable Pan-African Commons contributions</p>
                   <p className="text-xs text-muted-foreground">
-                    Allow one-click anonymised sharing of your constraints to the Commons.
-                    All data is stripped of identifying information before submission.
+                    Allow one-click anonymised sharing of your constraints to the Commons. All data
+                    is stripped of identifying information before submission.
                   </p>
                 </div>
               </label>
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" defaultChecked className="mt-1 rounded border-border accent-[#7D21CD]" />
+                <input
+                  type="checkbox"
+                  defaultChecked
+                  className="mt-1 rounded border-border accent-[#7D21CD]"
+                />
                 <div>
                   <p className="text-sm font-medium">Audit trail logging</p>
                   <p className="text-xs text-muted-foreground">
@@ -127,7 +134,9 @@ export default function SettingsPage() {
                 </div>
               </label>
               <div className="pt-2">
-                <Button variant="destructive" size="sm" className="rounded-xl">Request Data Export</Button>
+                <Button variant="destructive" size="sm" className="rounded-xl">
+                  Request Data Export
+                </Button>
               </div>
             </CardContent>
           </Card>
@@ -163,7 +172,9 @@ export default function SettingsPage() {
                       Connected
                     </span>
                   ) : (
-                    <Button variant="outline" size="sm" className="rounded-xl">Connect</Button>
+                    <Button variant="outline" size="sm" className="rounded-xl">
+                      Connect
+                    </Button>
                   )}
                 </div>
               ))}
@@ -184,8 +195,14 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-3">
-                <Input value="te_live_••••••••••••••••" disabled className="rounded-xl bg-muted/60 border-0 font-mono" />
-                <Button variant="outline" size="sm" className="rounded-xl">Regenerate</Button>
+                <Input
+                  value="te_live_••••••••••••••••"
+                  disabled
+                  className="rounded-xl bg-muted/60 border-0 font-mono"
+                />
+                <Button variant="outline" size="sm" className="rounded-xl">
+                  Regenerate
+                </Button>
               </div>
               <p className="text-xs text-muted-foreground mt-2">
                 Use this key for REST API access and Zapier/Make.com integrations.

@@ -49,7 +49,7 @@ export function Dialog({ open, onClose, children, className }: DialogProps) {
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
             className={cn(
-              "relative z-10 w-full max-w-lg rounded-xl border border-border bg-card p-6 shadow-xl",
+              "relative z-10 w-full max-w-lg mx-4 sm:mx-auto rounded-2xl border border-border bg-card p-4 sm:p-6 shadow-xl max-h-[90vh] overflow-y-auto",
               className
             )}
           >
@@ -68,13 +68,15 @@ export function Dialog({ open, onClose, children, className }: DialogProps) {
 }
 
 export function DialogTitle({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <h2 className={cn("text-lg font-semibold", className)}>{children}</h2>
-  );
+  return <h2 className={cn("text-lg font-semibold", className)}>{children}</h2>;
 }
 
-export function DialogDescription({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={cn("text-sm text-muted-foreground mt-1", className)}>{children}</p>
-  );
+export function DialogDescription({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <p className={cn("text-sm text-muted-foreground mt-1", className)}>{children}</p>;
 }

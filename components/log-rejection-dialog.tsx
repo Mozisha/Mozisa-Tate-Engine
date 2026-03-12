@@ -25,6 +25,7 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
   const [constraintRule, setConstraintRule] = useState("");
   const [libraryType, setLibraryType] = useState("personal");
   const [qualityScore, setQualityScore] = useState(5);
+  const [supervisorId, setSupervisorId] = useState("");
 
   function addTag(e: React.KeyboardEvent) {
     if (e.key === "Enter" && tagInput.trim()) {
@@ -49,6 +50,7 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
     setTags([]);
     setLibraryType("personal");
     setQualityScore(5);
+    setSupervisorId("");
     setStep("form");
   }
 
@@ -98,6 +100,7 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
               className="mt-2 text-sm text-muted-foreground"
             >
               Your constraint has been encoded and saved to your {libraryType} library.
+              {supervisorId && " Assigned for supervised review."}
             </motion.p>
             {constraintRule && (
               <motion.div
@@ -116,8 +119,12 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
               transition={{ delay: 0.5 }}
               className="mt-6 flex items-center justify-center gap-3"
             >
-              <Button variant="outline" onClick={handleClose}>Done</Button>
-              <Button variant="primary" onClick={resetForm}>Log Another</Button>
+              <Button variant="outline" onClick={handleClose}>
+                Done
+              </Button>
+              <Button variant="primary" onClick={resetForm}>
+                Log Another
+              </Button>
             </motion.div>
           </motion.div>
         ) : (
@@ -134,7 +141,11 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               {/* AI Model */}
-              <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 }}>
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.05 }}
+              >
                 <label className="block text-sm font-medium mb-1.5">AI Model Used</label>
                 <select
                   className="flex h-10 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
@@ -153,8 +164,14 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
               </motion.div>
 
               {/* Original output */}
-              <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
-                <label className="block text-sm font-medium mb-1.5">Original AI Output (snippet)</label>
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.1 }}
+              >
+                <label className="block text-sm font-medium mb-1.5">
+                  Original AI Output (snippet)
+                </label>
                 <Textarea
                   placeholder="Paste the AI output you're rejecting..."
                   rows={3}
@@ -165,9 +182,14 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
               </motion.div>
 
               {/* Recognition */}
-              <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 }}>
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.15 }}
+              >
                 <label className="block text-sm font-medium mb-1.5">
-                  Recognition <span className="text-muted-foreground font-normal">— What was wrong?</span>
+                  Recognition{" "}
+                  <span className="text-muted-foreground font-normal">— What was wrong?</span>
                 </label>
                 <Textarea
                   placeholder="The output assumed a Western banking model that doesn't account for mobile money..."
@@ -179,9 +201,16 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
               </motion.div>
 
               {/* Articulation */}
-              <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.2 }}
+              >
                 <label className="block text-sm font-medium mb-1.5">
-                  Articulation <span className="text-muted-foreground font-normal">— Why does it matter + business impact?</span>
+                  Articulation{" "}
+                  <span className="text-muted-foreground font-normal">
+                    — Why does it matter + business impact?
+                  </span>
                 </label>
                 <Textarea
                   placeholder="In Sub-Saharan Africa, 70% of financial transactions go through mobile money. Ignoring this means..."
@@ -193,9 +222,16 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
               </motion.div>
 
               {/* Constraint Rule */}
-              <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 }}>
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.25 }}
+              >
                 <label className="block text-sm font-medium mb-1.5">
-                  Constraint Rule <span className="text-muted-foreground font-normal">— Reusable rule or prompt</span>
+                  Constraint Rule{" "}
+                  <span className="text-muted-foreground font-normal">
+                    — Reusable rule or prompt
+                  </span>
                 </label>
                 <Textarea
                   placeholder="Always consider mobile money (M-Pesa, MTN MoMo) as primary payment infrastructure in African fintech contexts."
@@ -207,7 +243,11 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
               </motion.div>
 
               {/* Tags */}
-              <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
+              >
                 <label className="block text-sm font-medium mb-1.5">Domain Tags</label>
                 <Input
                   placeholder="Type a tag and press Enter..."
@@ -233,7 +273,11 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
                         >
                           <Badge variant="secondary" className="gap-1">
                             {tag}
-                            <button type="button" onClick={() => removeTag(tag)} className="cursor-pointer">
+                            <button
+                              type="button"
+                              onClick={() => removeTag(tag)}
+                              className="cursor-pointer"
+                            >
                               <X className="h-3 w-3" />
                             </button>
                           </Badge>
@@ -275,9 +319,35 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
                       onChange={(e) => setQualityScore(Number(e.target.value))}
                       className="flex-1 accent-[#7D21CD]"
                     />
-                    <span className="text-lg font-semibold text-primary w-8 text-center">{qualityScore}</span>
+                    <span className="text-lg font-semibold text-primary w-8 text-center">
+                      {qualityScore}
+                    </span>
                   </div>
                 </div>
+              </motion.div>
+
+              {/* Supervisor Assignment (Step 5) */}
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.38 }}
+              >
+                <label className="block text-sm font-medium mb-1.5">
+                  Supervisor Assignment{" "}
+                  <span className="text-muted-foreground font-normal">
+                    — Step 5: Supervised Review (optional)
+                  </span>
+                </label>
+                <select
+                  className="flex h-10 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                  value={supervisorId}
+                  onChange={(e) => setSupervisorId(e.target.value)}
+                >
+                  <option value="">No supervisor (skip review)</option>
+                  <option value="sup-001">Dr. Amara Okafor</option>
+                  <option value="sup-002">Prof. Thabo Mbeki</option>
+                  <option value="sup-003">Dr. Fatima Hassan</option>
+                </select>
               </motion.div>
 
               {/* Actions */}
@@ -287,8 +357,12 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
                 transition={{ delay: 0.4 }}
                 className="flex items-center justify-end gap-3 pt-2"
               >
-                <Button type="button" variant="outline" onClick={handleClose}>Cancel</Button>
-                <Button type="submit" variant="primary">Log Rejection</Button>
+                <Button type="button" variant="outline" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button type="submit" variant="primary">
+                  Log Rejection
+                </Button>
               </motion.div>
             </form>
           </motion.div>

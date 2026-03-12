@@ -2,14 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  BarChart3,
-  TrendingUp,
-  Users,
-  Target,
-  Flame,
-  Trophy,
-} from "lucide-react";
+import { BarChart3, Target, Flame, Trophy, Timer } from "lucide-react";
 import { motion } from "motion/react";
 import {
   PageTransition,
@@ -46,12 +39,21 @@ const topDomains = [
   { domain: "architecture", count: 11, percentage: 9 },
 ];
 
+const compressionData = [
+  { week: "Week 1", monthsCompressed: 0.3, density: 5.2 },
+  { week: "Week 2", monthsCompressed: 0.6, density: 6.1 },
+  { week: "Week 3", monthsCompressed: 0.9, density: 7.0 },
+  { week: "Week 4", monthsCompressed: 1.2, density: 7.8 },
+  { week: "Week 5", monthsCompressed: 0.9, density: 8.2 },
+  { week: "Week 6", monthsCompressed: 0.8, density: 8.5 },
+];
+
 const cohortLeaderboard = [
-  { name: "Amara N.", rejections: 67, density: "82%", avgScore: 8.1 },
-  { name: "Thabo M.", rejections: 54, density: "75%", avgScore: 7.8 },
-  { name: "Fatima K.", rejections: 49, density: "71%", avgScore: 8.4 },
-  { name: "David O.", rejections: 42, density: "68%", avgScore: 7.2 },
-  { name: "Zanele P.", rejections: 38, density: "65%", avgScore: 7.9 },
+  { name: "Amara N.", rejections: 67, density: "82%", avgScore: 8.1, monthsCompressed: 5.8 },
+  { name: "Thabo M.", rejections: 54, density: "75%", avgScore: 7.8, monthsCompressed: 4.7 },
+  { name: "Fatima K.", rejections: 49, density: "71%", avgScore: 8.4, monthsCompressed: 4.2 },
+  { name: "David O.", rejections: 42, density: "68%", avgScore: 7.2, monthsCompressed: 3.5 },
+  { name: "Zanele P.", rejections: 38, density: "65%", avgScore: 7.9, monthsCompressed: 3.1 },
 ];
 
 export default function AnalyticsPage() {
@@ -77,7 +79,9 @@ export default function AnalyticsPage() {
                 <BarChart3 className="h-5 w-5 text-primary" />
                 Weekly Activity
               </CardTitle>
-              <CardDescription>Rejections, constraints encoded, and constraint reuses over time</CardDescription>
+              <CardDescription>
+                Rejections, constraints encoded, and constraint reuses over time
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="relative">
@@ -85,26 +89,41 @@ export default function AnalyticsPage() {
                 <div className="relative flex items-end gap-3 h-48">
                   {weeklyData.map((week, i) => (
                     <div key={week.week} className="flex-1 flex flex-col items-center gap-1">
-                      <div className="w-full flex gap-0.5 items-end justify-center" style={{ height: "160px" }}>
+                      <div
+                        className="w-full flex gap-0.5 items-end justify-center"
+                        style={{ height: "160px" }}
+                      >
                         <motion.div
                           className="w-4 bg-primary rounded-t-md"
                           initial={{ height: 0 }}
                           animate={{ height: `${(week.rejections / maxRejections) * 100}%` }}
-                          transition={{ duration: 0.6, delay: i * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+                          transition={{
+                            duration: 0.6,
+                            delay: i * 0.08,
+                            ease: [0.25, 0.46, 0.45, 0.94],
+                          }}
                           title={`${week.rejections} rejections`}
                         />
                         <motion.div
                           className="w-4 bg-primary/50 rounded-t-md"
                           initial={{ height: 0 }}
                           animate={{ height: `${(week.constraints / maxRejections) * 100}%` }}
-                          transition={{ duration: 0.6, delay: i * 0.08 + 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+                          transition={{
+                            duration: 0.6,
+                            delay: i * 0.08 + 0.1,
+                            ease: [0.25, 0.46, 0.45, 0.94],
+                          }}
                           title={`${week.constraints} constraints`}
                         />
                         <motion.div
                           className="w-4 bg-primary-light rounded-t-md"
                           initial={{ height: 0 }}
                           animate={{ height: `${(week.reuses / maxRejections) * 100}%` }}
-                          transition={{ duration: 0.6, delay: i * 0.08 + 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+                          transition={{
+                            duration: 0.6,
+                            delay: i * 0.08 + 0.2,
+                            ease: [0.25, 0.46, 0.45, 0.94],
+                          }}
                           title={`${week.reuses} reuses`}
                         />
                       </div>
@@ -147,7 +166,9 @@ export default function AnalyticsPage() {
                     <div key={model.model}>
                       <div className="flex items-center justify-between text-sm mb-1">
                         <span className="font-medium">{model.model}</span>
-                        <span className="text-muted-foreground">{model.rejections} ({model.percentage}%)</span>
+                        <span className="text-muted-foreground">
+                          {model.rejections} ({model.percentage}%)
+                        </span>
                       </div>
                       <div className="h-2.5 rounded-full bg-muted overflow-hidden">
                         <AnimatedBar
@@ -177,8 +198,12 @@ export default function AnalyticsPage() {
                   {topDomains.map((domain, i) => (
                     <div key={domain.domain}>
                       <div className="flex items-center justify-between text-sm mb-1">
-                        <Badge variant="secondary" className="text-[11px]">{domain.domain}</Badge>
-                        <span className="text-muted-foreground">{domain.count} constraints ({domain.percentage}%)</span>
+                        <Badge variant="secondary" className="text-[11px]">
+                          {domain.domain}
+                        </Badge>
+                        <span className="text-muted-foreground">
+                          {domain.count} constraints ({domain.percentage}%)
+                        </span>
                       </div>
                       <div className="h-2.5 rounded-full bg-muted overflow-hidden">
                         <AnimatedBar
@@ -195,6 +220,71 @@ export default function AnalyticsPage() {
           </FadeIn>
         </div>
 
+        {/* Experience Compression Trends */}
+        <FadeIn delay={0.35}>
+          <Card className="rounded-2xl">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Timer className="h-5 w-5 text-primary" />
+                Experience Compression Trends
+              </CardTitle>
+              <CardDescription>Weekly months compressed and decision density score</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="relative">
+                <div className="absolute inset-0 bg-dots opacity-20 pointer-events-none rounded-xl" />
+                <div className="relative flex items-end gap-3 h-48">
+                  {compressionData.map((week, i) => {
+                    const maxMonths = Math.max(...compressionData.map((d) => d.monthsCompressed));
+                    return (
+                      <div key={week.week} className="flex-1 flex flex-col items-center gap-1">
+                        <div
+                          className="w-full flex gap-0.5 items-end justify-center"
+                          style={{ height: "160px" }}
+                        >
+                          <motion.div
+                            className="w-5 bg-gradient-to-t from-rose-500 to-pink-400 rounded-t-md"
+                            initial={{ height: 0 }}
+                            animate={{ height: `${(week.monthsCompressed / maxMonths) * 100}%` }}
+                            transition={{
+                              duration: 0.6,
+                              delay: i * 0.08,
+                              ease: [0.25, 0.46, 0.45, 0.94],
+                            }}
+                            title={`${week.monthsCompressed} months`}
+                          />
+                          <motion.div
+                            className="w-5 bg-gradient-to-t from-cyan-500 to-blue-400 rounded-t-md"
+                            initial={{ height: 0 }}
+                            animate={{ height: `${(week.density / 10) * 100}%` }}
+                            transition={{
+                              duration: 0.6,
+                              delay: i * 0.08 + 0.1,
+                              ease: [0.25, 0.46, 0.45, 0.94],
+                            }}
+                            title={`${week.density}x density`}
+                          />
+                        </div>
+                        <p className="text-xs text-muted-foreground">{week.week}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="flex items-center justify-center gap-6 mt-4">
+                <div className="flex items-center gap-2 text-xs">
+                  <div className="h-3 w-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-400" />
+                  Months Compressed
+                </div>
+                <div className="flex items-center gap-2 text-xs">
+                  <div className="h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-400" />
+                  Decision Density
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </FadeIn>
+
         {/* Cohort Leaderboard (for lecturers/admins) */}
         <FadeIn delay={0.4}>
           <Card className="rounded-2xl">
@@ -207,7 +297,9 @@ export default function AnalyticsPage() {
                   <CardTitle className="flex items-center gap-2">
                     Cohort Judgment Leaderboard
                   </CardTitle>
-                  <CardDescription>Heat-map of judgment growth across the cohort (lecturer view)</CardDescription>
+                  <CardDescription>
+                    Heat-map of judgment growth across the cohort (lecturer view)
+                  </CardDescription>
                 </div>
               </div>
             </CardHeader>
@@ -216,12 +308,27 @@ export default function AnalyticsPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border">
-                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">Rank</th>
-                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">Student</th>
-                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">Rejections</th>
-                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">Density</th>
-                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">Avg Score</th>
-                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">Heat</th>
+                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">
+                        Rank
+                      </th>
+                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">
+                        Student
+                      </th>
+                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">
+                        Rejections
+                      </th>
+                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">
+                        Density
+                      </th>
+                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">
+                        Avg Score
+                      </th>
+                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">
+                        Mo. Compressed
+                      </th>
+                      <th className="text-left py-3 px-2 font-medium text-muted-foreground">
+                        Heat
+                      </th>
                     </tr>
                   </thead>
                   <StaggerContainer className="contents">
@@ -236,13 +343,21 @@ export default function AnalyticsPage() {
                                   {i + 1}
                                 </div>
                               ) : (
-                                <span className="font-semibold text-muted-foreground pl-2">{i + 1}</span>
+                                <span className="font-semibold text-muted-foreground pl-2">
+                                  {i + 1}
+                                </span>
                               )}
                             </td>
                             <td className="py-3 px-2 font-semibold">{student.name}</td>
                             <td className="py-3 px-2">{student.rejections}</td>
                             <td className="py-3 px-2">{student.density}</td>
                             <td className="py-3 px-2">{student.avgScore}/10</td>
+                            <td className="py-3 px-2">
+                              <span className="inline-flex items-center gap-1 text-rose-600 font-medium">
+                                <Timer className="h-3 w-3" />
+                                {student.monthsCompressed}
+                              </span>
+                            </td>
                             <td className="py-3 px-2">
                               <div className="flex items-center gap-2">
                                 <div className="h-2.5 w-20 rounded-full bg-muted overflow-hidden">
