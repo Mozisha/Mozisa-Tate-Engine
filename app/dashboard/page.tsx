@@ -187,7 +187,7 @@ export default function DashboardPage() {
                           <ArrowUp className="h-3 w-3" />
                           {stat.change}
                         </span>
-                        <span className="text-white/60">{stat.trend}</span>
+                        <span className="text-card-foreground/60">{stat.trend}</span>
                       </div>
                     </div>
                     <div
@@ -225,7 +225,7 @@ export default function DashboardPage() {
               </div>
               <div className="text-right">
                 <p className="text-2xl font-bold text-primary">4.7</p>
-                <p className="text-xs text-white/60">of 18 months</p>
+                <p className="text-xs text-card-foreground/60">of 18 months</p>
               </div>
             </div>
             <div className="h-3 rounded-full bg-muted overflow-hidden">
@@ -234,7 +234,7 @@ export default function DashboardPage() {
                 style={{ width: `${(4.7 / 18) * 100}%` }}
               />
             </div>
-            <div className="flex items-center justify-between mt-2 text-xs text-white/60">
+            <div className="flex items-center justify-between mt-2 text-xs text-card-foreground/60">
               <span>0 months</span>
               <span className="font-medium text-primary">26% of target</span>
               <span>18 months</span>
@@ -349,7 +349,7 @@ export default function DashboardPage() {
                               style={{ width: `${(constraint.uses / 12) * 100}%` }}
                             />
                           </div>
-                          <span className="text-[11px] text-white/60 font-semibold whitespace-nowrap">
+                          <span className="text-[11px] text-card-foreground/60 font-semibold whitespace-nowrap">
                             {constraint.uses} uses
                           </span>
                         </div>
