@@ -152,7 +152,7 @@ export default function DashboardPage() {
         <div className="flex items-end justify-between">
           <div>
             <h1 className="text-2xl font-bold">
-              Welcome back, <span className="text-gradient">{firstName}</span>
+              Welcome , <span className="text-white">{firstName}</span>
             </h1>
             <p className="text-white/80 text-sm mt-1">
               Here&apos;s your judgment activity and taste bar overview
