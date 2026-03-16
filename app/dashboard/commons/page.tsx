@@ -4,15 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Globe,
-  Search,
-  Shield,
-  Upload,
-  Eye,
-  BookOpen,
-  AlertTriangle,
-} from "lucide-react";
+import { Globe, Search, Shield, Upload, Eye, BookOpen, AlertTriangle } from "lucide-react";
 import {
   PageTransition,
   FadeIn,
@@ -101,7 +93,7 @@ export default function CommonsPage() {
                 <Globe className="h-6 w-6 text-primary" />
                 Pan-African Constraint Commons
               </h1>
-              <p className="text-muted-foreground text-sm mt-1">
+              <p className="text-white/80 text-sm mt-1">
                 Community-contributed, anonymised constraints for African AI orchestration
               </p>
             </div>
@@ -113,14 +105,15 @@ export default function CommonsPage() {
 
         {/* Info Banner */}
         <FadeIn delay={0.1}>
-          <Card className="border-0 border-l-4 border-l-primary rounded-xl bg-primary-50/50">
+          <Card className="border-0 border-l-4 border-l-primary rounded-xl bg-primary-dark shadow-md shadow-primary/10">
             <CardContent className="p-4 flex items-start gap-3">
-              <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <p className="text-sm font-medium text-primary-dark">Privacy-First Commons</p>
-                <p className="text-sm text-primary-dark/70 mt-0.5">
-                  All contributions are automatically anonymised — company names, client data, and user IDs are stripped.
-                  Mozisha + GSMA review every contribution before publication. You have full veto and removal rights at any time.
+                <p className="text-sm font-medium text-white">Privacy-First Commons</p>
+                <p className="text-sm text-white/90 mt-0.5">
+                  All contributions are automatically anonymised — company names, client data, and
+                  user IDs are stripped. Mozisha + GSMA review every contribution before
+                  publication. You have full veto and removal rights at any time.
                 </p>
               </div>
             </CardContent>
@@ -138,7 +131,9 @@ export default function CommonsPage() {
                     <p className="text-3xl font-bold tracking-tight">{stat.value}</p>
                     <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
                     {/* Subtle gradient bg overlay */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${stat.gradient} opacity-[0.03] pointer-events-none`} />
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-br ${stat.gradient} opacity-[0.03] pointer-events-none`}
+                    />
                   </CardContent>
                 </Card>
               </ScaleIn>
@@ -171,37 +166,47 @@ export default function CommonsPage() {
               <StaggerContainer className="space-y-3">
                 {commonsConstraints.map((constraint) => (
                   <StaggerItem key={constraint.id}>
-                    <div
-                      className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300"
-                    >
+                    <div className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300">
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium">{constraint.rule}</p>
                         <div className="flex items-center gap-2 mt-2 flex-wrap">
                           {constraint.tags.map((tag) => (
-                            <Badge key={tag} variant="secondary" className="text-[11px]">{tag}</Badge>
+                            <Badge key={tag} variant="secondary" className="text-[11px]">
+                              {tag}
+                            </Badge>
                           ))}
-                          <Badge variant="outline" className="text-[11px]">{constraint.region}</Badge>
+                          <Badge variant="outline" className="text-[11px]">
+                            {constraint.region}
+                          </Badge>
                         </div>
                       </div>
                       <div className="text-right shrink-0 space-y-1.5">
                         <div className="flex items-center justify-end gap-1">
                           <div className="h-2 w-2 rounded-full bg-primary" />
-                          <span className="text-sm font-semibold text-primary">{constraint.quality_avg}/10</span>
+                          <span className="text-sm font-semibold text-primary">
+                            {constraint.quality_avg}/10
+                          </span>
                         </div>
                         <div className="flex items-center justify-end gap-1.5">
                           <div className="flex -space-x-1">
-                            {avatarColors.slice(0, Math.min(constraint.contributors, 4)).map((color, i) => (
-                              <div key={i} className={`h-3 w-3 rounded-full ${color} ring-1 ring-white`} />
-                            ))}
+                            {avatarColors
+                              .slice(0, Math.min(constraint.contributors, 4))
+                              .map((color, i) => (
+                                <div
+                                  key={i}
+                                  className={`h-3 w-3 rounded-full ${color} ring-1 ring-white`}
+                                />
+                              ))}
                             {constraint.contributors > 4 && (
                               <div className="h-3 w-3 rounded-full bg-muted ring-1 ring-white" />
                             )}
                           </div>
-                          <p className="text-xs text-muted-foreground">
-                            {constraint.contributors}
-                          </p>
+                          <p className="text-xs text-muted-foreground">{constraint.contributors}</p>
                         </div>
-                        <button className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title="Import to library">
+                        <button
+                          className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                          title="Import to library"
+                        >
                           <Eye className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -221,8 +226,9 @@ export default function CommonsPage() {
               <div>
                 <p className="text-sm font-medium text-amber-800 dark:text-amber-200">Governance</p>
                 <p className="text-sm text-amber-700 dark:text-amber-300 mt-0.5">
-                  Contributors retain full veto rights. Any constraint can be removed at any time by the original contributor.
-                  The Commons is governed jointly by Mozisha and GSMA with transparent review processes.
+                  Contributors retain full veto rights. Any constraint can be removed at any time by
+                  the original contributor. The Commons is governed jointly by Mozisha and GSMA with
+                  transparent review processes.
                 </p>
               </div>
             </CardContent>

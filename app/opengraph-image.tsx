@@ -15,7 +15,7 @@ export default function Image() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        background: "linear-gradient(160deg, #220040 0%, #4c1182 40%, #7D21CD 70%, #a855f7 100%)",
+        background: "linear-gradient(160deg, #130024 0%, #1e0036 40%, #7d21cd 70%, #ff3c05 100%)",
         fontFamily: "sans-serif",
       }}
     >

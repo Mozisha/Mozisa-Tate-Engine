@@ -131,7 +131,7 @@ export default function LibraryPage() {
         <FadeIn>
           <div>
             <h1 className="text-2xl font-semibold">Constraint Library</h1>
-            <p className="text-muted-foreground text-sm mt-1">
+            <p className="text-white/80 text-sm mt-1">
               Browse and search your encoded constraints across all libraries
             </p>
           </div>
@@ -147,19 +147,36 @@ export default function LibraryPage() {
                   onClick={() =>
                     setActiveLibrary(activeLibrary === lib.visibility ? "all" : lib.visibility)
                   }
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={activeLibrary === lib.visibility}
+                  aria-label={`Filter by ${lib.name}`}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveLibrary(activeLibrary === lib.visibility ? "all" : lib.visibility);
+                    }
+                  }}
                 >
                   <CardContent className="p-5">
                     <div className="flex items-start justify-between">
                       <div
                         className={`rounded-xl bg-gradient-to-br ${iconGradients[lib.visibility]} p-2.5 shadow-lg`}
+                        aria-hidden="true"
                       >
                         <lib.icon className="h-5 w-5 text-white" />
                       </div>
-                      <Badge variant={visibilityColors[lib.visibility]}>{lib.visibility}</Badge>
+                      <Badge
+                        variant={visibilityColors[lib.visibility]}
+                        className={lib.visibility === "private" ? "text-white" : ""}
+                      >
+                        {lib.visibility}
+                      </Badge>
                     </div>
                     <h3 className="font-semibold mt-3 text-sm">{lib.name}</h3>
                     <p className="text-xs text-muted-foreground mt-1">{lib.description}</p>
                     <p className="text-2xl font-bold tracking-tight text-primary mt-2">
+                      <span className="sr-only">Count: </span>
                       {lib.constraintCount}
                     </p>
                   </CardContent>
@@ -172,9 +189,13 @@ export default function LibraryPage() {
         {/* Search */}
         <FadeIn delay={0.2}>
           <div className="relative max-w-lg">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search
+              className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
             <Input
               placeholder="Search constraints by rule or tag... (vector search)"
+              aria-label="Search constraints"
               className="pl-10 rounded-xl bg-muted/60 border-0"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -187,7 +208,7 @@ export default function LibraryPage() {
           <Card className="rounded-2xl border-0 shadow-[var(--shadow-card)]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-primary" />
+                <BookOpen className="h-5 w-5 text-primary" aria-hidden="true" />
                 Constraints
                 <Badge variant="secondary">{filtered.length}</Badge>
               </CardTitle>
@@ -199,7 +220,9 @@ export default function LibraryPage() {
                   <StaggerItem key={constraint.id}>
                     <div className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300">
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium">{constraint.rule}</p>
+                        <p className="text-sm font-medium text-card-foreground">
+                          {constraint.rule}
+                        </p>
                         <div className="flex items-center gap-2 mt-2 flex-wrap">
                           {constraint.tags.map((tag) => (
                             <Badge key={tag} variant="secondary" className="text-[11px]">
@@ -216,7 +239,14 @@ export default function LibraryPage() {
                           <p className="text-sm font-semibold text-primary">
                             {constraint.uses} uses
                           </p>
-                          <div className="w-16 h-1.5 rounded-full bg-muted overflow-hidden">
+                          <div
+                            className="w-16 h-1.5 rounded-full bg-muted overflow-hidden"
+                            role="progressbar"
+                            aria-valuenow={constraint.uses}
+                            aria-valuemin={0}
+                            aria-valuemax={MAX_USES}
+                            aria-label={`Constraint use frequency: ${constraint.uses} out of ${MAX_USES}`}
+                          >
                             <div
                               className="h-full rounded-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-500"
                               style={{
@@ -231,15 +261,17 @@ export default function LibraryPage() {
                         <div className="flex gap-1 justify-end pt-1">
                           <button
                             className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                            aria-label="Copy constraint"
                             title="Copy constraint"
                           >
-                            <Copy className="h-3.5 w-3.5" />
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                           <button
                             className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                            aria-label="View details"
                             title="View details"
                           >
-                            <ArrowUpRight className="h-3.5 w-3.5" />
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </div>

@@ -154,11 +154,11 @@ export default function DashboardPage() {
             <h1 className="text-2xl font-bold">
               Welcome back, <span className="text-gradient">{firstName}</span>
             </h1>
-            <p className="text-muted-foreground text-sm mt-1">
+            <p className="text-white/80 text-sm mt-1">
               Here&apos;s your judgment activity and taste bar overview
             </p>
           </div>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 text-sm text-white/60">
             <Sparkles className="h-4 w-4 text-primary" />
             <span className="font-medium">
               Taste bar: <span className="text-primary">Level 3</span>
@@ -176,7 +176,9 @@ export default function DashboardPage() {
                 <CardContent className="p-5 relative">
                   <div className="flex items-start justify-between">
                     <div className="space-y-2">
-                      <p className="text-[13px] text-muted-foreground font-medium">{stat.label}</p>
+                      <p className="text-[13px] text-card-foreground/70 font-medium">
+                        {stat.label}
+                      </p>
                       <p className="text-3xl font-bold tracking-tight">
                         <AnimatedNumber value={stat.value} />
                       </p>
@@ -185,7 +187,7 @@ export default function DashboardPage() {
                           <ArrowUp className="h-3 w-3" />
                           {stat.change}
                         </span>
-                        <span className="text-muted-foreground">{stat.trend}</span>
+                        <span className="text-white/60">{stat.trend}</span>
                       </div>
                     </div>
                     <div
@@ -216,14 +218,14 @@ export default function DashboardPage() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold">Experience Compression</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-card-foreground/60">
                     Junior experience months compressed through AI judgment
                   </p>
                 </div>
               </div>
               <div className="text-right">
                 <p className="text-2xl font-bold text-primary">4.7</p>
-                <p className="text-xs text-muted-foreground">of 18 months</p>
+                <p className="text-xs text-white/60">of 18 months</p>
               </div>
             </div>
             <div className="h-3 rounded-full bg-muted overflow-hidden">
@@ -232,7 +234,7 @@ export default function DashboardPage() {
                 style={{ width: `${(4.7 / 18) * 100}%` }}
               />
             </div>
-            <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
+            <div className="flex items-center justify-between mt-2 text-xs text-white/60">
               <span>0 months</span>
               <span className="font-medium text-primary">26% of target</span>
               <span>18 months</span>
@@ -262,29 +264,38 @@ export default function DashboardPage() {
               <StaggerContainer staggerDelay={0.08} className="space-y-3">
                 {recentRejections.map((rejection) => (
                   <StaggerItem key={rejection.id}>
-                    <div className="group rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300 cursor-pointer">
+                    <div className="group rounded-xl border border-border-surface p-4 hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-pointer shadow-sm">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-foreground leading-relaxed">
+                          <p className="text-sm font-medium text-card-foreground group-hover:text-white leading-relaxed">
                             {rejection.recognition}
                           </p>
-                          <p className="text-[13px] text-primary mt-2 font-medium flex items-start gap-1.5">
-                            <span className="mt-px shrink-0 text-primary/40">&rarr;</span>
+                          <p className="text-[13px] text-primary group-hover:text-surface mt-2 font-medium flex items-start gap-1.5">
+                            <span className="mt-px shrink-0 text-primary/40 group-hover:text-white/40">
+                              &rarr;
+                            </span>
                             {rejection.constraint_rule}
                           </p>
                           <div className="flex items-center gap-1.5 mt-3">
                             {rejection.tags.map((tag) => (
-                              <Badge key={tag} variant="secondary" className="text-[11px]">
+                              <Badge
+                                key={tag}
+                                variant="secondary"
+                                className="text-[11px] group-hover:bg-white/20 group-hover:text-white"
+                              >
                                 {tag}
                               </Badge>
                             ))}
                           </div>
                         </div>
                         <div className="text-right shrink-0 space-y-1.5">
-                          <Badge variant="outline" className="text-[11px] font-normal">
+                          <Badge
+                            variant="outline"
+                            className="text-[11px] font-normal group-hover:border-white/30 group-hover:text-white"
+                          >
                             {rejection.ai_model}
                           </Badge>
-                          <div className="flex items-center gap-1 text-[11px] text-muted-foreground justify-end">
+                          <div className="flex items-center gap-1 text-[11px] text-card-foreground/60 group-hover:text-white/60 justify-end">
                             <Clock className="h-3 w-3" />
                             {rejection.timestamp}
                           </div>
@@ -338,7 +349,7 @@ export default function DashboardPage() {
                               style={{ width: `${(constraint.uses / 12) * 100}%` }}
                             />
                           </div>
-                          <span className="text-[11px] text-muted-foreground font-semibold whitespace-nowrap">
+                          <span className="text-[11px] text-white/60 font-semibold whitespace-nowrap">
                             {constraint.uses} uses
                           </span>
                         </div>
@@ -383,7 +394,7 @@ export default function DashboardPage() {
                     >
                       <AnimatedNumber value={String(item.count)} />
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-2.5 font-medium leading-tight">
+                    <p className="text-[11px] text-white/60 mt-2.5 font-medium leading-tight">
                       {item.step}
                     </p>
                     {/* Connector line */}

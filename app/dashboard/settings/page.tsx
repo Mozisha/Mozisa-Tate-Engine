@@ -13,7 +13,7 @@ export default function SettingsPage() {
       <div className="space-y-6 max-w-3xl">
         <div>
           <h1 className="text-2xl font-semibold">Settings</h1>
-          <p className="text-muted-foreground text-sm mt-1">
+          <p className="text-white/80 text-sm mt-1">
             Manage your account, organisation, and privacy preferences
           </p>
         </div>
@@ -111,7 +111,7 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" className="mt-1 rounded border-border accent-[#7D21CD]" />
+                <input type="checkbox" className="mt-1 rounded border-border accent-secondary" />
                 <div>
                   <p className="text-sm font-medium">Enable Pan-African Commons contributions</p>
                   <p className="text-xs text-muted-foreground">
@@ -124,7 +124,7 @@ export default function SettingsPage() {
                 <input
                   type="checkbox"
                   defaultChecked
-                  className="mt-1 rounded border-border accent-[#7D21CD]"
+                  className="mt-1 rounded border-border accent-secondary"
                 />
                 <div>
                   <p className="text-sm font-medium">Audit trail logging</p>

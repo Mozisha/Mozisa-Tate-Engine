@@ -67,16 +67,34 @@ export function Dialog({ open, onClose, children, className }: DialogProps) {
   );
 }
 
-export function DialogTitle({ children, className }: { children: ReactNode; className?: string }) {
-  return <h2 className={cn("text-lg font-semibold", className)}>{children}</h2>;
+export function DialogTitle({
+  children,
+  className,
+  id,
+}: {
+  children: ReactNode;
+  className?: string;
+  id?: string;
+}) {
+  return (
+    <h2 id={id} className={cn("text-lg font-semibold", className)}>
+      {children}
+    </h2>
+  );
 }
 
 export function DialogDescription({
   children,
   className,
+  id,
 }: {
   children: ReactNode;
   className?: string;
+  id?: string;
 }) {
-  return <p className={cn("text-sm text-muted-foreground mt-1", className)}>{children}</p>;
+  return (
+    <p id={id} className={cn("text-sm text-muted-foreground mt-1", className)}>
+      {children}
+    </p>
+  );
 }

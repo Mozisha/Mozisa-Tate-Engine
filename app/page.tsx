@@ -1,45 +1,43 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Shield,
-  Zap,
-  BookOpen,
-  Globe,
-  BarChart3,
-  Briefcase,
-} from "lucide-react";
+import { ArrowRight, Shield, Zap, BookOpen, Globe, BarChart3, Briefcase } from "lucide-react";
 
 const features = [
   {
     icon: Zap,
     title: "Zero-Friction Capture",
-    description: "Log AI output rejections in one click from Claude, Gemini, Cursor, Slack, or any tool via MCP.",
+    description:
+      "Log AI output rejections in one click from Claude, Gemini, Cursor, Slack, or any tool via MCP.",
   },
   {
     icon: BookOpen,
     title: "Constraint Library",
-    description: "Every rejection becomes a reusable, searchable constraint rule. Vector-powered semantic search across your entire library.",
+    description:
+      "Every rejection becomes a reusable, searchable constraint rule. Vector-powered semantic search across your entire library.",
   },
   {
     icon: Shield,
     title: "Private by Default",
-    description: "Complete data isolation per organisation. Row-level security, encryption, and Cape Town data sovereignty.",
+    description:
+      "Complete data isolation per organisation. Row-level security, encryption, and Cape Town data sovereignty.",
   },
   {
     icon: Briefcase,
     title: "Proof-of-Work Portfolio",
-    description: "Generate auditable portfolios showing your judgment growth. Credit-bearing for university modules with mentor sign-off.",
+    description:
+      "Generate auditable portfolios showing your judgment growth. Credit-bearing for university modules with mentor sign-off.",
   },
   {
     icon: BarChart3,
     title: "Judgment Analytics",
-    description: "Track rejection density, constraint reuse, quality scores, and cohort heat-maps for lecturers and admins.",
+    description:
+      "Track rejection density, constraint reuse, quality scores, and cohort heat-maps for lecturers and admins.",
   },
   {
     icon: Globe,
     title: "Pan-African Commons",
-    description: "Opt-in anonymised sharing to build a continent-wide constraint library. Full veto rights, Mozisha + GSMA governance.",
+    description:
+      "Opt-in anonymised sharing to build a continent-wide constraint library. Full veto rights, Mozisha + GSMA governance.",
   },
 ];
 
@@ -53,7 +51,9 @@ export default function LandingPage() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
               <span className="text-sm font-bold text-white">M</span>
             </div>
-            <span className="font-semibold">Mozisha <span className="text-muted-foreground font-normal">Taste Engine</span></span>
+            <span className="font-semibold">
+              Mozisha <span className="text-muted-foreground font-normal">Taste Engine</span>
+            </span>
           </Link>
           <div className="flex items-center gap-3">
             <Link href="/auth/login">
@@ -74,12 +74,11 @@ export default function LandingPage() {
             The infrastructure for human-led AI orchestration
           </div>
           <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-            Turn every AI rejection into a{" "}
-            <span className="text-primary">reusable constraint</span>
+            Turn every AI rejection into a <span className="text-primary">reusable constraint</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
-            The Taste Engine captures your judgment when AI gets it wrong, encodes it as
-            searchable constraints, and makes your expertise auditable, scalable, and sharable.
+            The Taste Engine captures your judgment when AI gets it wrong, encodes it as searchable
+            constraints, and makes your expertise auditable, scalable, and sharable.
           </p>
           <div className="mt-8 flex items-center justify-center gap-4">
             <Link href="/auth/signup">
@@ -127,7 +126,9 @@ export default function LandingPage() {
       <section className="py-20 px-6">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
-            <h2 className="text-2xl font-semibold sm:text-3xl">Built for African AI Orchestration</h2>
+            <h2 className="text-2xl font-semibold sm:text-3xl">
+              Built for African AI Orchestration
+            </h2>
             <p className="mt-2 text-muted-foreground">
               Every feature designed to make human judgment the competitive advantage
             </p>
@@ -141,8 +142,8 @@ export default function LandingPage() {
                 <div className="rounded-lg bg-primary-light p-2.5 w-fit">
                   <feature.icon className="h-5 w-5 text-primary" />
                 </div>
-                <h3 className="mt-4 text-lg font-semibold">{feature.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                <h3 className="mt-4 text-lg font-semibold text-card-foreground">{feature.title}</h3>
+                <p className="mt-2 text-sm text-card-foreground/80 leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -177,14 +178,18 @@ export default function LandingPage() {
             <div className="flex h-6 w-6 items-center justify-center rounded bg-primary">
               <span className="text-xs font-bold text-white">M</span>
             </div>
-            <span className="text-sm text-muted-foreground">
-              Mozisha Taste Engine &copy; 2026
-            </span>
+            <span className="text-sm text-muted-foreground">Mozisha Taste Engine &copy; 2026</span>
           </div>
           <div className="flex gap-4 text-sm text-muted-foreground">
-            <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
-            <a href="#" className="hover:text-foreground transition-colors">Terms</a>
-            <a href="#" className="hover:text-foreground transition-colors">Contact</a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              Privacy
+            </a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              Terms
+            </a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              Contact
+            </a>
           </div>
         </div>
       </footer>

@@ -37,11 +37,7 @@ CardTitle.displayName = "CardTitle";
 
 const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
   ({ className, ...props }, ref) => (
-    <p
-      ref={ref}
-      className={cn("text-sm text-muted-foreground mt-1.5", className)}
-      {...props}
-    />
+    <p ref={ref} className={cn("text-sm text-card-foreground/70 mt-1.5", className)} {...props} />
   )
 );
 CardDescription.displayName = "CardDescription";
