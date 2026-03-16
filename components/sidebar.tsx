@@ -112,9 +112,7 @@ export function Sidebar() {
           <p
             className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-card-foreground/40"
             aria-hidden="true"
-          >
-            Menu
-          </p>
+          ></p>
         )}
         <ul className="space-y-0.5">
           {navItems.map((item) => {
