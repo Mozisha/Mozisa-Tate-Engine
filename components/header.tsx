@@ -90,7 +90,7 @@ export function Header() {
             </div>
             <div className="text-left hidden md:block">
               <p className="text-xs font-medium leading-tight">{user?.email || "Demo User"}</p>
-              <p className="text-[11px] text-muted-foreground leading-tight capitalize">
+              <p className="text-[11px] text-white leading-tight capitalize">
                 {user?.role || "orchestrator"}
               </p>
             </div>
