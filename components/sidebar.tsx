@@ -21,6 +21,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 
 const navItems = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -66,42 +67,43 @@ export function Sidebar() {
 
   const sidebarContent = (
     <>
-      {/* Logo */}
-      <div className="flex h-[72px] items-center justify-between px-5">
-        {(!collapsed || mobileOpen) && (
-          <Link href="/dashboard" className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[image:var(--gradient-brand)] shadow-md shadow-primary/20">
-              <span className="text-sm font-bold text-white">M</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold text-card-foreground leading-tight">
-                Mozisha
-              </span>
-              <span className="text-[11px] text-card-foreground/70 leading-tight">
-                Taste Engine
-              </span>
+      {/* Logo Section */}
+      <div
+        className={cn(
+          "flex flex-col px-5 pt-6 pb-4",
+          collapsed && !mobileOpen ? "h-[88px] items-center justify-center" : "items-center"
+        )}
+      >
+        <div className="flex w-full items-center justify-between mb-4">
+          {(!collapsed || mobileOpen) && <div className="w-8" /> /* Spacer to help center logo */}
+          <Link href="/dashboard" className="flex items-center justify-center">
+            <div className="flex items-center justify-center">
+              <Image
+                src="/mozishaweb.svg"
+                alt="Mozisha Logo"
+                width={collapsed && !mobileOpen ? 40 : 150}
+                height={collapsed && !mobileOpen ? 40 : 150}
+              />
             </div>
           </Link>
-        )}
-        {collapsed && !mobileOpen && (
-          <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[image:var(--gradient-brand)] shadow-md shadow-primary/20">
-            <span className="text-sm font-bold text-white">M</span>
-          </div>
-        )}
-        {/* Desktop collapse toggle */}
-        <button
-          onClick={() => (mobileOpen ? setMobileOpen(false) : setCollapsed(!collapsed))}
-          className="rounded-lg p-1.5 text-card-foreground/60 hover:bg-black/5 hover:text-card-foreground transition-all cursor-pointer"
-          aria-label={mobileOpen ? "Close menu" : collapsed ? "Expand sidebar" : "Collapse sidebar"}
-        >
-          {mobileOpen ? (
-            <X className="h-4 w-4" aria-hidden="true" />
-          ) : collapsed ? (
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
+
+          {/* Desktop collapse toggle */}
+          <button
+            onClick={() => (mobileOpen ? setMobileOpen(false) : setCollapsed(!collapsed))}
+            className="rounded-lg p-1.5 text-card-foreground/60 hover:bg-black/5 hover:text-card-foreground transition-all cursor-pointer"
+            aria-label={
+              mobileOpen ? "Close menu" : collapsed ? "Expand sidebar" : "Collapse sidebar"
+            }
+          >
+            {mobileOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : collapsed ? (
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Navigation */}

@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   authors: [{ name: "Mozisha" }],
   creator: "Mozisha",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://taste.mozisha.com"),
+  icons: {
+    icon: "/mozishaweb.svg",
+    apple: "/mozishaweb.svg",
+  },
   openGraph: {
     type: "website",
     locale: "en_ZA",

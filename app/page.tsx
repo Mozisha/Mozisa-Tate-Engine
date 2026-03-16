@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Shield, Zap, BookOpen, Globe, BarChart3, Briefcase } from "lucide-react";
 
 const features = [
@@ -46,14 +47,11 @@ export default function LandingPage() {
     <div className="min-h-screen bg-background">
       {/* Navigation */}
       <nav className="fixed top-0 z-50 w-full border-b border-border bg-card/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-              <span className="text-sm font-bold text-white">M</span>
+        <div className="mx-auto flex min-h-[88px] max-w-6xl items-center justify-between px-6 py-4">
+          <Link href="/" className="flex items-center">
+            <div className="flex items-center justify-center">
+              <Image src="/mozishaweb.svg" alt="Mozisha Logo" width={150} height={150} />
             </div>
-            <span className="font-semibold">
-              Mozisha <span className="text-muted-foreground font-normal">Taste Engine</span>
-            </span>
           </Link>
           <div className="flex items-center gap-3">
             <Link href="/auth/login">
@@ -172,13 +170,17 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border py-8 px-6">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded bg-primary">
-              <span className="text-xs font-bold text-white">M</span>
+      <footer className="border-t border-border py-12 px-6 bg-card/30">
+        <div className="mx-auto flex max-w-6xl flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex flex-col items-center md:items-start gap-4">
+            <div className="flex items-center justify-center">
+              <Image src="/mozishaweb.svg" alt="Mozisha Logo" width={20} height={20} />
             </div>
-            <span className="text-sm text-muted-foreground">Mozisha Taste Engine &copy; 2026</span>
+            <div className="text-center md:text-left">
+              <p className="text-xs text-muted-foreground">
+                &copy; 2026 Mozisha. All rights reserved.
+              </p>
+            </div>
           </div>
           <div className="flex gap-4 text-sm text-muted-foreground">
             <a href="#" className="hover:text-foreground transition-colors">

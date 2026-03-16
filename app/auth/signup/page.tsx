@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
 import Link from "next/link";
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 
 export default function SignupPage() {
@@ -34,10 +35,12 @@ export default function SignupPage() {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <div className="w-full max-w-md space-y-8">
         <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary">
-            <span className="text-xl font-bold text-white">M</span>
-          </div>
-          <h1 className="mt-4 text-2xl font-semibold">Create your account</h1>
+          <Link href="/" className="flex items-center justify-center mb-8">
+            <div className="flex items-center justify-center">
+              <Image src="/mozishaweb.svg" alt="Mozisha Logo" width={150} height={150} />
+            </div>
+          </Link>
+          <h1 className="text-2xl font-semibold">Create your account</h1>
           <p className="text-muted-foreground text-sm mt-1">
             Join the Mozisha Taste Engine and start building your judgment portfolio
           </p>
@@ -50,17 +53,33 @@ export default function SignupPage() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium mb-1.5">First name</label>
-              <Input placeholder="Amara" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+              <Input
+                placeholder="Amara"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                required
+              />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1.5">Last name</label>
-              <Input placeholder="Nwosu" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+              <Input
+                placeholder="Nwosu"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                required
+              />
             </div>
           </div>
 
           <div>
             <label className="block text-sm font-medium mb-1.5">Email</label>
-            <Input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <Input
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
           </div>
 
           <div>
@@ -93,7 +112,13 @@ export default function SignupPage() {
 
           <div>
             <label className="block text-sm font-medium mb-1.5">Password</label>
-            <Input type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <Input
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
           </div>
 
           <Button type="submit" variant="primary" size="lg" className="w-full" disabled={loading}>

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
 import Link from "next/link";
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 
 export default function LoginPage() {
@@ -30,10 +31,12 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <div className="w-full max-w-md space-y-8">
         <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary">
-            <span className="text-xl font-bold text-white">M</span>
-          </div>
-          <h1 className="mt-4 text-2xl font-semibold">Welcome back</h1>
+          <Link href="/" className="flex items-center justify-center mb-8">
+            <div className="flex items-center justify-center">
+              <Image src="/mozishaweb.svg" alt="Mozisha Logo" width={150} height={150} />
+            </div>
+          </Link>
+          <h1 className="text-2xl font-semibold">Welcome back</h1>
           <p className="text-muted-foreground text-sm mt-1">
             Sign in to your Mozisha Taste Engine account
           </p>
@@ -69,7 +72,9 @@ export default function LoginPage() {
               <input type="checkbox" className="rounded border-border" />
               Remember me
             </label>
-            <a href="#" className="text-primary hover:underline">Forgot password?</a>
+            <a href="#" className="text-primary hover:underline">
+              Forgot password?
+            </a>
           </div>
 
           <Button type="submit" variant="primary" size="lg" className="w-full" disabled={loading}>
@@ -87,8 +92,12 @@ export default function LoginPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <Button variant="outline" size="lg" onClick={() => login("demo@google.com", "demo")}>Google</Button>
-          <Button variant="outline" size="lg" onClick={() => login("demo@microsoft.com", "demo")}>Microsoft</Button>
+          <Button variant="outline" size="lg" onClick={() => login("demo@google.com", "demo")}>
+            Google
+          </Button>
+          <Button variant="outline" size="lg" onClick={() => login("demo@microsoft.com", "demo")}>
+            Microsoft
+          </Button>
         </div>
 
         <p className="text-center text-sm text-muted-foreground">
