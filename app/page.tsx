@@ -74,7 +74,7 @@ export default function LandingPage() {
           <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
             Turn every AI rejection into a <span className="text-primary">reusable constraint</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white leading-relaxed">
             The Taste Engine captures your judgment when AI gets it wrong, encodes it as searchable
             constraints, and makes your expertise auditable, scalable, and sharable.
           </p>
@@ -97,7 +97,7 @@ export default function LandingPage() {
       <section className="py-16 px-6 bg-muted/50">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="text-2xl font-semibold sm:text-3xl">The Mozisha Judgment Loop</h2>
-          <p className="mt-2 text-muted-foreground">
+          <p className="mt-2 text-white/80">
             A systematic process that turns human oversight into institutional knowledge
           </p>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
@@ -127,7 +127,7 @@ export default function LandingPage() {
             <h2 className="text-2xl font-semibold sm:text-3xl">
               Built for African AI Orchestration
             </h2>
-            <p className="mt-2 text-muted-foreground">
+            <p className="mt-2 text-white/80">
               Every feature designed to make human judgment the competitive advantage
             </p>
           </div>
@@ -177,12 +177,10 @@ export default function LandingPage() {
               <Image src="/mozishaweb.svg" alt="Mozisha Logo" width={20} height={20} />
             </div>
             <div className="text-center md:text-left">
-              <p className="text-xs text-muted-foreground">
-                &copy; 2026 Mozisha. All rights reserved.
-              </p>
+              <p className="text-xs text-white/60">&copy; 2026 Mozisha. All rights reserved.</p>
             </div>
           </div>
-          <div className="flex gap-4 text-sm text-muted-foreground">
+          <div className="flex gap-4 text-sm text-white/60">
             <a href="#" className="hover:text-foreground transition-colors">
               Privacy
             </a>
