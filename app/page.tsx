@@ -38,7 +38,7 @@ const features = [
     icon: Globe,
     title: "Pan-African Commons",
     description:
-      "Opt-in anonymised sharing to build a continent-wide constraint library. Full veto rights, Mozisha + GSMA governance.",
+      "Opt-in anonymised sharing to build a continent-wide constraint library. Full veto rights, Mozisha .",
   },
 ];
 
@@ -156,9 +156,7 @@ export default function LandingPage() {
           <h2 className="text-2xl font-semibold text-white sm:text-3xl">
             Ready to build your taste bar?
           </h2>
-          <p className="mt-3 text-primary-light/80 text-lg">
-            Join the UWC pilot and start turning your AI rejections into portfolio evidence.
-          </p>
+
           <div className="mt-8">
             <Link href="/auth/signup">
               <Button variant="secondary" size="lg">
