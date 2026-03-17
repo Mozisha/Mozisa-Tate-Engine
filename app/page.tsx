@@ -38,7 +38,7 @@ const features = [
     icon: Globe,
     title: "Pan-African Commons",
     description:
-      "Opt-in anonymised sharing to build a continent-wide constraint library. Full veto rights, Mozisha.",
+      "Don't start from scratch. Opt-in to share your rules anonymously and get access to a continent-wide library of AI standards built by other top orchestrators.",
   },
 ];
 
