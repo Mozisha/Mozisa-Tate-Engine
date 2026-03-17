@@ -102,7 +102,7 @@ export function Header() {
               aria-expanded={showProfileDropdown}
             >
               <div
-                className="flex h-8 w-8 items-center justify-center rounded-lg bg-[image:var(--gradient-brand)] text-white text-xs font-semibold shadow-sm"
+                className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white text-xs font-semibold shadow-sm"
                 aria-hidden="true"
               >
                 {initials}
