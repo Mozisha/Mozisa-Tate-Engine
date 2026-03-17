@@ -120,8 +120,8 @@ export default function PortfolioPage() {
                 <FileJson className="h-4 w-4" aria-hidden="true" /> Export JSON
               </Button>
               <Button
-                variant="primary"
-                className="rounded-xl shadow-md shadow-primary/20"
+                variant="secondary"
+                className="rounded-xl shadow-md shadow-secondary/20"
                 aria-label="Generate portfolio PDF"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" /> Generate PDF

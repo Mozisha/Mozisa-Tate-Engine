@@ -433,7 +433,7 @@ export function LogRejectionDialog({ open, onClose }: LogRejectionDialogProps) {
                 <Button type="button" variant="outline" onClick={handleClose}>
                   Cancel
                 </Button>
-                <Button type="submit" variant="primary">
+                <Button type="submit" variant="secondary">
                   Log Rejection
                 </Button>
               </motion.div>

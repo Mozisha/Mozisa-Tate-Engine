@@ -33,7 +33,7 @@ const stats = [
     change: "+12",
     trend: "this week",
     icon: XCircle,
-    gradient: "from-purple-500 to-violet-600",
+    color: "bg-blue-50 text-blue-600",
   },
   {
     label: "Constraints Encoded",
@@ -41,7 +41,7 @@ const stats = [
     change: "77%",
     trend: "encode rate",
     icon: BookOpen,
-    gradient: "from-emerald-500 to-teal-600",
+    color: "bg-emerald-50 text-emerald-600",
   },
   {
     label: "Reused Constraints",
@@ -49,7 +49,7 @@ const stats = [
     change: "35%",
     trend: "reuse rate",
     icon: Repeat,
-    gradient: "from-amber-500 to-orange-600",
+    color: "bg-amber-50 text-amber-600",
   },
   {
     label: "Avg Quality Score",
@@ -57,7 +57,7 @@ const stats = [
     change: "+0.6",
     trend: "this month",
     icon: TrendingUp,
-    gradient: "from-blue-500 to-indigo-600",
+    color: "bg-indigo-50 text-indigo-600",
   },
   {
     label: "Months Compressed",
@@ -65,7 +65,7 @@ const stats = [
     change: "+0.8",
     trend: "this month",
     icon: Timer,
-    gradient: "from-rose-500 to-pink-600",
+    color: "bg-rose-50 text-rose-600",
   },
   {
     label: "Decision Density",
@@ -73,7 +73,7 @@ const stats = [
     change: "+1.2",
     trend: "vs baseline",
     icon: Zap,
-    gradient: "from-cyan-500 to-blue-600",
+    color: "bg-cyan-50 text-cyan-600",
   },
 ];
 
@@ -151,16 +151,16 @@ export default function DashboardPage() {
       <FadeIn>
         <div className="flex items-end justify-between">
           <div>
-            <h1 className="text-2xl font-bold">
-              Welcome , <span className="text-white">{firstName}</span>
+            <h1 className="text-2xl font-bold text-slate-900">
+              Welcome, <span className="text-primary">{firstName}</span>
             </h1>
-            <p className="text-white/80 text-sm mt-1">
+            <p className="text-slate-500 text-sm mt-1 font-medium">
               Here&apos;s your judgment activity and taste bar overview
             </p>
           </div>
-          <div className="flex items-center gap-2 text-sm text-white/60">
+          <div className="flex items-center gap-2 text-sm text-slate-500">
             <Sparkles className="h-4 w-4 text-primary" />
-            <span className="font-medium">
+            <span className="font-semibold">
               Taste bar: <span className="text-primary">Level 3</span>
             </span>
           </div>
@@ -172,34 +172,28 @@ export default function DashboardPage() {
         {stats.map((stat) => (
           <StaggerItem key={stat.label}>
             <HoverCard>
-              <Card className="overflow-hidden border-0 shadow-[var(--shadow-card)]">
-                <CardContent className="p-5 relative">
+              <Card className="overflow-hidden border-slate-200/60 shadow-sm hover:shadow-md transition-all duration-300">
+                <CardContent className="p-5">
                   <div className="flex items-start justify-between">
                     <div className="space-y-2">
-                      <p className="text-[13px] text-card-foreground/70 font-medium">
+                      <p className="text-[13px] text-slate-500 font-bold uppercase tracking-wider">
                         {stat.label}
                       </p>
-                      <p className="text-3xl font-bold tracking-tight">
+                      <p className="text-3xl font-extrabold tracking-tight text-slate-900">
                         <AnimatedNumber value={stat.value} />
                       </p>
                       <div className="flex items-center gap-1.5 text-xs">
-                        <span className="flex items-center gap-0.5 text-emerald-600 font-semibold">
+                        <span className="flex items-center gap-0.5 text-emerald-600 font-bold">
                           <ArrowUp className="h-3 w-3" />
                           {stat.change}
                         </span>
-                        <span className="text-card-foreground/60">{stat.trend}</span>
+                        <span className="text-slate-400 font-medium">{stat.trend}</span>
                       </div>
                     </div>
-                    <div
-                      className={`rounded-xl bg-gradient-to-br ${stat.gradient} p-2.5 shadow-lg`}
-                    >
-                      <stat.icon className="h-5 w-5 text-white" />
+                    <div className={`rounded-xl ${stat.color} p-2.5 shadow-sm`}>
+                      <stat.icon className="h-5 w-5" />
                     </div>
                   </div>
-                  {/* Subtle decorative gradient */}
-                  <div
-                    className={`absolute -right-4 -bottom-4 h-20 w-20 rounded-full bg-gradient-to-br ${stat.gradient} opacity-[0.04] blur-xl`}
-                  />
                 </CardContent>
               </Card>
             </HoverCard>
@@ -209,34 +203,34 @@ export default function DashboardPage() {
 
       {/* Experience Compression Summary */}
       <FadeIn delay={0.15}>
-        <Card className="overflow-hidden border-0 shadow-[var(--shadow-card)]">
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <div className="rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 p-2.5 shadow-lg">
-                  <Timer className="h-5 w-5 text-white" />
+        <Card className="overflow-hidden border-slate-200/60 shadow-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="rounded-xl bg-rose-50 p-2.5 text-rose-600 shadow-sm">
+                  <Timer className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold">Experience Compression</p>
-                  <p className="text-xs text-card-foreground/60">
+                  <p className="text-sm font-bold text-slate-900">Experience Compression</p>
+                  <p className="text-xs text-slate-500 font-medium">
                     Junior experience months compressed through AI judgment
                   </p>
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-2xl font-bold text-primary">4.7</p>
-                <p className="text-xs text-card-foreground/60">of 18 months</p>
+                <p className="text-2xl font-extrabold text-primary">4.7</p>
+                <p className="text-xs text-slate-500 font-bold">of 18 months</p>
               </div>
             </div>
-            <div className="h-3 rounded-full bg-muted overflow-hidden">
+            <div className="h-3 rounded-full bg-slate-100 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-rose-500 to-pink-600 transition-all"
+                className="h-full rounded-full bg-primary transition-all duration-700"
                 style={{ width: `${(4.7 / 18) * 100}%` }}
               />
             </div>
-            <div className="flex items-center justify-between mt-2 text-xs text-card-foreground/60">
+            <div className="flex items-center justify-between mt-3 text-xs text-slate-500 font-bold">
               <span>0 months</span>
-              <span className="font-medium text-primary">26% of target</span>
+              <span className="text-primary uppercase tracking-wider">26% of target reached</span>
               <span>18 months</span>
             </div>
           </CardContent>
@@ -246,16 +240,22 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Recent Rejections */}
         <FadeIn delay={0.2} className="lg:col-span-2">
-          <Card>
-            <CardHeader>
+          <Card className="border-slate-200/60 shadow-sm">
+            <CardHeader className="pb-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle>Recent Rejections</CardTitle>
-                  <CardDescription>Latest AI output rejections from your workflow</CardDescription>
+                  <CardTitle className="text-slate-900 font-bold">Recent Rejections</CardTitle>
+                  <CardDescription className="text-slate-500 font-medium">
+                    Latest AI output rejections from your workflow
+                  </CardDescription>
                 </div>
                 <Link href="/dashboard/rejections">
-                  <Button variant="ghost" size="sm" className="text-primary hover:text-primary">
-                    View all <ArrowUpRight className="h-3.5 w-3.5" />
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="text-primary hover:text-primary hover:bg-primary/5 font-bold"
+                  >
+                    View all <ArrowUpRight className="h-3.5 w-3.5 ml-1" />
                   </Button>
                 </Link>
               </div>
@@ -264,50 +264,44 @@ export default function DashboardPage() {
               <StaggerContainer staggerDelay={0.08} className="space-y-3">
                 {recentRejections.map((rejection) => (
                   <StaggerItem key={rejection.id}>
-                    <div className="group rounded-xl border border-border-surface p-4 hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-pointer shadow-sm">
+                    <div className="group rounded-xl border border-slate-100 p-4 hover:bg-slate-50 hover:border-slate-200 transition-all duration-300 cursor-pointer shadow-sm bg-white">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-card-foreground group-hover:text-white leading-relaxed">
+                          <p className="text-sm font-bold text-slate-900 leading-relaxed group-hover:text-primary transition-colors">
                             {rejection.recognition}
                           </p>
-                          <p className="text-[13px] text-primary group-hover:text-surface mt-2 font-medium flex items-start gap-1.5">
-                            <span className="mt-px shrink-0 text-primary/40 group-hover:text-white/40">
-                              &rarr;
-                            </span>
+                          <p className="text-[13px] text-slate-600 mt-2 font-semibold flex items-start gap-1.5">
+                            <span className="mt-px shrink-0 text-primary/60">&rarr;</span>
                             {rejection.constraint_rule}
                           </p>
-                          <div className="flex items-center gap-1.5 mt-3">
+                          <div className="flex items-center gap-1.5 mt-4">
                             {rejection.tags.map((tag) => (
                               <Badge
                                 key={tag}
                                 variant="secondary"
-                                className="text-[11px] group-hover:bg-white/20 group-hover:text-white"
+                                className="text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200"
                               >
                                 {tag}
                               </Badge>
                             ))}
                           </div>
                         </div>
-                        <div className="text-right shrink-0 space-y-1.5">
+                        <div className="text-right shrink-0 space-y-2">
                           <Badge
                             variant="outline"
-                            className="text-[11px] font-normal group-hover:border-white/30 group-hover:text-white"
+                            className="text-[11px] font-bold border-slate-200 text-slate-500"
                           >
                             {rejection.ai_model}
                           </Badge>
-                          <div className="flex items-center gap-1 text-[11px] text-card-foreground/60 group-hover:text-white/60 justify-end">
+                          <div className="flex items-center gap-1 text-[11px] text-slate-400 font-bold justify-end uppercase tracking-tighter">
                             <Clock className="h-3 w-3" />
                             {rejection.timestamp}
                           </div>
-                          <div className="flex items-center justify-end gap-1">
+                          <div className="flex items-center justify-end gap-1.5">
                             <div className="h-2 w-2 rounded-full bg-primary" />
-                            <span className="text-[11px] font-semibold text-primary">
+                            <span className="text-[11px] font-extrabold text-slate-900">
                               {rejection.quality_score}/10
                             </span>
-                          </div>
-                          <div className="flex items-center justify-end gap-1 text-[11px] text-rose-600 font-medium">
-                            <Timer className="h-3 w-3" />
-                            {rejection.months_compressed}mo
                           </div>
                         </div>
                       </div>
@@ -321,40 +315,40 @@ export default function DashboardPage() {
 
         {/* Top Constraints */}
         <FadeIn delay={0.3}>
-          <Card className="h-fit">
-            <CardHeader>
-              <CardTitle>Top Constraints</CardTitle>
-              <CardDescription>Most reused rules in your library</CardDescription>
+          <Card className="h-fit border-slate-200/60 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-slate-900 font-bold">Top Constraints</CardTitle>
+              <CardDescription className="text-slate-500 font-medium">
+                Most reused rules in your library
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <StaggerContainer staggerDelay={0.1} className="space-y-4">
                 {topConstraints.map((constraint, i) => (
                   <StaggerItem key={i}>
-                    <div className="group space-y-2.5">
-                      <p className="text-sm font-medium leading-relaxed group-hover:text-primary transition-colors cursor-pointer">
+                    <div className="group space-y-3">
+                      <p className="text-sm font-bold text-slate-800 leading-relaxed group-hover:text-primary transition-colors cursor-pointer">
                         {constraint.rule}
                       </p>
                       <div className="flex items-center justify-between">
                         <div className="flex gap-1.5">
                           {constraint.tags.map((tag) => (
-                            <Badge key={tag} variant="secondary" className="text-[11px]">
+                            <Badge
+                              key={tag}
+                              variant="secondary"
+                              className="text-[10px] font-bold bg-slate-100 text-slate-500"
+                            >
                               {tag}
                             </Badge>
                           ))}
                         </div>
-                        <div className="flex items-center gap-1.5">
-                          <div className="h-1.5 w-8 rounded-full bg-muted overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-primary transition-all"
-                              style={{ width: `${(constraint.uses / 12) * 100}%` }}
-                            />
-                          </div>
-                          <span className="text-[11px] text-card-foreground/60 font-semibold whitespace-nowrap">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] text-primary font-extrabold whitespace-nowrap">
                             {constraint.uses} uses
                           </span>
                         </div>
                       </div>
-                      {i < topConstraints.length - 1 && <hr className="border-border/60" />}
+                      {i < topConstraints.length - 1 && <hr className="border-slate-100" />}
                     </div>
                   </StaggerItem>
                 ))}
@@ -366,44 +360,37 @@ export default function DashboardPage() {
 
       {/* Judgment Loop Status */}
       <FadeIn delay={0.4}>
-        <Card className="overflow-hidden">
-          <div className="absolute inset-0 bg-dots opacity-30 pointer-events-none" />
-          <CardHeader className="relative">
-            <CardTitle>Judgment Loop Progress</CardTitle>
-            <CardDescription>
+        <Card className="overflow-hidden border-slate-200/60 shadow-sm bg-white relative">
+          <div className="absolute inset-0 bg-dots opacity-20 pointer-events-none" />
+          <CardHeader className="relative pb-6">
+            <CardTitle className="text-slate-900 font-bold">Judgment Loop Progress</CardTitle>
+            <CardDescription className="text-slate-500 font-medium">
               Your journey through the Mozisha Judgment Loop this week
             </CardDescription>
           </CardHeader>
           <CardContent className="relative">
             <StaggerContainer
               staggerDelay={0.08}
-              className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6"
+              className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6"
             >
               {[
-                { step: "Intent Statements", count: 14, color: "from-purple-500 to-violet-600" },
-                { step: "AI Executions", count: 23, color: "from-blue-500 to-cyan-500" },
-                { step: "Decision Logs", count: 19, color: "from-amber-500 to-yellow-500" },
-                { step: "Output Critiques", count: 18, color: "from-orange-500 to-red-500" },
-                { step: "Supervised Reviews", count: 11, color: "from-emerald-500 to-green-500" },
-                { step: "Portfolio Evidence", count: 8, color: "from-pink-500 to-rose-500" },
+                { step: "Intent Statements", count: 14, color: "bg-blue-100 text-blue-600" },
+                { step: "AI Executions", count: 23, color: "bg-cyan-100 text-cyan-600" },
+                { step: "Decision Logs", count: 19, color: "bg-amber-100 text-amber-600" },
+                { step: "Output Critiques", count: 18, color: "bg-orange-100 text-orange-600" },
+                { step: "Supervised Reviews", count: 11, color: "bg-emerald-100 text-emerald-600" },
+                { step: "Portfolio Evidence", count: 8, color: "bg-rose-100 text-rose-600" },
               ].map((item, i) => (
                 <StaggerItem key={item.step}>
                   <div className="text-center group cursor-pointer">
                     <div
-                      className={`mx-auto h-14 w-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                      className={`mx-auto h-14 w-14 rounded-2xl ${item.color} flex items-center justify-center font-extrabold text-xl shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300`}
                     >
                       <AnimatedNumber value={String(item.count)} />
                     </div>
-                    <p className="text-[11px] text-white/60 mt-2.5 font-medium leading-tight">
+                    <p className="text-[11px] text-slate-500 mt-3 font-bold leading-tight uppercase tracking-tighter">
                       {item.step}
                     </p>
-                    {/* Connector line */}
-                    {i < 5 && (
-                      <div
-                        className="hidden lg:block absolute top-1/2 -translate-y-1/2"
-                        style={{ left: `${(i + 1) * (100 / 6)}%`, width: "2%" }}
-                      ></div>
-                    )}
                   </div>
                 </StaggerItem>
               ))}

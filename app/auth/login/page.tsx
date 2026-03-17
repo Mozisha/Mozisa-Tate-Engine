@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth-context";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
+import { FadeIn, PageTransition } from "@/components/motion";
 
 export default function LoginPage() {
   const { login, loading: authLoading } = useAuth();
@@ -21,86 +22,134 @@ export default function LoginPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#D8EAFE]">
+        <div className="h-10 w-10 animate-spin rounded-full border-[3px] border-primary/20 border-t-primary" />
+        <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">
+          Verifying session...
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <div className="w-full max-w-md space-y-8">
-        <div className="text-center">
-          <Link href="/" className="flex items-center justify-center mb-8">
-            <div className="flex items-center justify-center">
-              <Image src="/mozishaweb.svg" alt="Mozisha Logo" width={150} height={150} />
+    <PageTransition>
+      <div className="min-h-screen flex items-center justify-center bg-[#D8EAFE] p-6 relative overflow-hidden">
+        {/* Background decorative dots */}
+        <div className="absolute inset-0 bg-dots opacity-20 pointer-events-none" />
+
+        <div className="w-full max-w-[440px] relative z-10">
+          <Link href="/" className="flex items-center justify-center mb-10 group">
+            <Image
+              src="/mozishaweb.svg"
+              alt="Mozisha Logo"
+              width={160}
+              height={160}
+              className="transition-transform duration-300 group-hover:scale-105"
+            />
+          </Link>
+
+          <FadeIn>
+            <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl shadow-blue-900/10 border border-white/50">
+              <div className="text-center mb-10">
+                <h1 className="text-3xl font-black text-slate-900 tracking-tight">Welcome back</h1>
+                <p className="text-slate-500 text-sm mt-2 font-medium">
+                  Continue your AI orchestration journey
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="space-y-2">
+                  <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">
+                    Email Address
+                  </label>
+                  <Input
+                    type="email"
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="h-12 rounded-xl bg-slate-50 border-slate-100 focus-visible:bg-white focus-visible:ring-primary/20 font-bold"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">
+                    Password
+                  </label>
+                  <Input
+                    type="password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    className="h-12 rounded-xl bg-slate-50 border-slate-100 focus-visible:bg-white focus-visible:ring-primary/20 font-bold"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between text-xs font-bold">
+                  <label className="flex items-center gap-2 cursor-pointer text-slate-500 hover:text-slate-900 transition-colors">
+                    <input
+                      type="checkbox"
+                      className="rounded border-slate-200 text-primary focus:ring-primary/20"
+                    />
+                    Remember me
+                  </label>
+                  <a href="#" className="text-primary hover:text-primary-hover transition-colors">
+                    Forgot password?
+                  </a>
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  className="w-full h-14 rounded-2xl font-black shadow-xl shadow-primary/20"
+                  disabled={loading}
+                >
+                  {loading ? "Signing in..." : "Sign In"}
+                </Button>
+              </form>
+
+              <div className="relative my-8">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-slate-100" />
+                </div>
+                <div className="relative flex justify-center text-[10px] font-black uppercase tracking-widest">
+                  <span className="bg-white px-4 text-slate-400">or continue with</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="rounded-2xl border-slate-100 hover:bg-slate-50 font-bold text-slate-600 h-12"
+                  onClick={() => login("demo@google.com", "demo")}
+                >
+                  Google
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="rounded-2xl border-slate-100 hover:bg-slate-50 font-bold text-slate-600 h-12"
+                  onClick={() => login("demo@microsoft.com", "demo")}
+                >
+                  Microsoft
+                </Button>
+              </div>
             </div>
-          </Link>
-          <h1 className="text-2xl font-semibold">Welcome back</h1>
+          </FadeIn>
+
+          <p className="text-center text-sm font-bold text-slate-500 mt-10">
+            Don&apos;t have an account?{" "}
+            <Link
+              href="/auth/signup"
+              className="text-primary hover:text-primary-hover transition-colors"
+            >
+              Get Started
+            </Link>
+          </p>
         </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium mb-1.5">Email</label>
-            <Input
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1.5">Password</label>
-            <Input
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="flex items-center justify-between text-sm">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" className="rounded border-border" />
-              Remember me
-            </label>
-            <a href="#" className="text-primary hover:underline">
-              Forgot password?
-            </a>
-          </div>
-
-          <Button type="submit" variant="primary" size="lg" className="w-full" disabled={loading}>
-            {loading ? "Signing in..." : "Sign In"}
-          </Button>
-        </form>
-
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-border" />
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="bg-background px-2 text-muted-foreground">or continue with</span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <Button variant="outline" size="lg" onClick={() => login("demo@google.com", "demo")}>
-            Google
-          </Button>
-          <Button variant="outline" size="lg" onClick={() => login("demo@microsoft.com", "demo")}>
-            Microsoft
-          </Button>
-        </div>
-
-        <p className="text-center text-sm text-muted-foreground">
-          Don&apos;t have an account?{" "}
-          <Link href="/auth/signup" className="text-primary font-medium hover:underline">
-            Sign up
-          </Link>
-        </p>
       </div>
-    </div>
+    </PageTransition>
   );
 }

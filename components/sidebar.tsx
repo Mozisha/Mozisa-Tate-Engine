@@ -39,10 +39,10 @@ export function MobileMenuButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="lg:hidden fixed top-5 left-4 z-50 rounded-xl bg-card border border-border p-2.5 shadow-md cursor-pointer"
+      className="lg:hidden fixed top-5 left-4 z-50 rounded-xl bg-white border border-slate-200 p-2.5 shadow-sm hover:bg-slate-50 transition-colors cursor-pointer"
       aria-label="Open menu"
     >
-      <Menu className="h-5 w-5" />
+      <Menu className="h-5 w-5 text-slate-600" />
     </button>
   );
 }
@@ -90,7 +90,7 @@ export function Sidebar() {
           {/* Desktop collapse toggle */}
           <button
             onClick={() => (mobileOpen ? setMobileOpen(false) : setCollapsed(!collapsed))}
-            className="rounded-lg p-1.5 text-card-foreground/60 hover:bg-black/5 hover:text-card-foreground transition-all cursor-pointer"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-900 transition-all cursor-pointer"
             aria-label={
               mobileOpen ? "Close menu" : collapsed ? "Expand sidebar" : "Collapse sidebar"
             }
@@ -110,7 +110,7 @@ export function Sidebar() {
       <nav className="flex-1 overflow-y-auto px-3 py-2" aria-label="Main Navigation">
         {(!collapsed || mobileOpen) && (
           <p
-            className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-card-foreground/40"
+            className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400"
             aria-hidden="true"
           ></p>
         )}
@@ -125,10 +125,10 @@ export function Sidebar() {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all duration-200 relative",
+                    "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all duration-200 relative",
                     isActive
-                      ? "bg-primary text-white shadow-md shadow-primary/25"
-                      : "text-card-foreground/70 hover:bg-black/5 hover:text-card-foreground"
+                      ? "bg-secondary text-white shadow-lg shadow-secondary/20"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   )}
                   title={collapsed && !mobileOpen ? item.label : undefined}
                   aria-label={collapsed && !mobileOpen ? item.label : undefined}
@@ -136,9 +136,7 @@ export function Sidebar() {
                   <item.icon
                     className={cn(
                       "h-[18px] w-[18px] shrink-0",
-                      isActive
-                        ? "text-white"
-                        : "text-card-foreground/60 group-hover:text-card-foreground"
+                      isActive ? "text-white" : "text-slate-400 group-hover:text-slate-900"
                     )}
                     aria-hidden="true"
                   />
@@ -154,18 +152,23 @@ export function Sidebar() {
       {(!collapsed || mobileOpen) && (
         <div className="px-3 pb-2">
           <section
-            className="rounded-xl bg-[image:var(--gradient-hero)] p-4 text-white"
+            className="rounded-xl bg-slate-900 p-4 text-white relative overflow-hidden group shadow-md"
             aria-labelledby="experience-compression-title"
           >
-            <Sparkles className="h-5 w-5 mb-2 text-primary-light" aria-hidden="true" />
-            <p id="experience-compression-title" className="text-xs font-semibold leading-tight">
+            <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:scale-110 transition-transform">
+              <Sparkles className="h-8 w-8" />
+            </div>
+            <p
+              id="experience-compression-title"
+              className="text-xs font-bold leading-tight relative z-10"
+            >
               Experience Compression
             </p>
-            <p className="text-[11px] text-white/70 mt-1 leading-snug">
+            <p className="text-[11px] text-slate-300 mt-1 leading-snug relative z-10">
               4.7 months compressed from 127 rejections
             </p>
             <div
-              className="mt-3 h-1.5 rounded-full bg-white/20 overflow-hidden"
+              className="mt-3 h-1.5 rounded-full bg-white/10 overflow-hidden relative z-10"
               role="progressbar"
               aria-valuenow={4.7}
               aria-valuemin={0}
@@ -173,54 +176,58 @@ export function Sidebar() {
               aria-label="Experience compression progress"
             >
               <div
-                className="h-full rounded-full bg-white/80 transition-all"
+                className="h-full rounded-full bg-primary transition-all duration-500"
                 style={{ width: `${(4.7 / 18) * 100}%` }}
               />
             </div>
-            <p className="text-[10px] text-white/50 mt-1">4.7 / 18 months target</p>
+            <p className="text-[10px] text-slate-400 mt-1 relative z-10 font-medium">
+              4.7 / 18 months target
+            </p>
           </section>
         </div>
       )}
 
       {/* Bottom */}
-      <div className="border-t border-border px-3 py-3 space-y-0.5">
+      <div className="border-t border-slate-100 px-3 py-3 space-y-0.5">
         {bottomItems.map((item) => (
           <Link
             key={item.href}
             href={item.href}
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-card-foreground/70 hover:bg-black/5 hover:text-card-foreground transition-colors"
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
             title={collapsed && !mobileOpen ? item.label : undefined}
             aria-label={collapsed && !mobileOpen ? item.label : undefined}
           >
-            <item.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+            <item.icon className="h-[18px] w-[18px] shrink-0 text-slate-400" aria-hidden="true" />
             {(!collapsed || mobileOpen) && <span>{item.label}</span>}
           </Link>
         ))}
         <button
           onClick={logout}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-card-foreground/70 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
           aria-label="Log out"
         >
-          <LogOut className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+          <LogOut className="h-[18px] w-[18px] shrink-0 text-slate-400" aria-hidden="true" />
           {(!collapsed || mobileOpen) && <span>Log Out</span>}
         </button>
 
         {/* User card */}
         {(!collapsed || mobileOpen) && user && (
           <div
-            className="mt-2 flex items-center gap-3 px-3 py-2.5 rounded-xl bg-black/5"
+            className="mt-2 flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-100"
             aria-label={`Logged in as ${user.email}`}
           >
             <div
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[image:var(--gradient-brand)] text-white text-xs font-semibold shadow-sm"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white text-xs font-bold shadow-sm"
               aria-hidden="true"
             >
               {user.email?.substring(0, 2).toUpperCase() || "ME"}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium truncate">{user.email}</p>
-              <p className="text-[11px] text-card-foreground/50 capitalize truncate">{user.role}</p>
+              <p className="text-[11px] font-bold truncate text-slate-900">{user.email}</p>
+              <p className="text-[10px] text-slate-500 font-medium capitalize truncate">
+                {user.role}
+              </p>
             </div>
           </div>
         )}
@@ -236,7 +243,7 @@ export function Sidebar() {
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+          className="lg:hidden fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -244,7 +251,7 @@ export function Sidebar() {
       {/* Mobile sidebar */}
       <aside
         className={cn(
-          "lg:hidden fixed left-0 top-0 z-50 flex h-screen w-[272px] flex-col border-r border-border bg-card text-card-foreground transition-transform duration-300",
+          "lg:hidden fixed left-0 top-0 z-50 flex h-screen w-[272px] flex-col border-r border-slate-200 bg-white text-slate-900 transition-transform duration-300",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -254,7 +261,7 @@ export function Sidebar() {
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex fixed left-0 top-0 z-40 h-screen flex-col border-r border-border bg-card text-card-foreground transition-all duration-300",
+          "hidden lg:flex fixed left-0 top-0 z-40 h-screen flex-col border-r border-slate-200 bg-white text-slate-900 transition-all duration-300",
           collapsed ? "w-[72px]" : "w-[272px]"
         )}
       >

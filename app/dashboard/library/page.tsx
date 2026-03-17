@@ -14,10 +14,10 @@ import {
 } from "@/components/motion";
 
 const iconGradients: Record<string, string> = {
-  private: "from-violet-500 to-purple-600",
-  cohort: "from-blue-500 to-indigo-600",
-  enterprise: "from-emerald-500 to-teal-600",
-  commons: "from-amber-500 to-orange-600",
+  private: "bg-purple-50 text-purple-600 border-purple-100",
+  cohort: "bg-blue-50 text-blue-600 border-blue-100",
+  enterprise: "bg-emerald-50 text-emerald-600 border-emerald-100",
+  commons: "bg-amber-50 text-amber-600 border-amber-100",
 };
 
 const libraries = [
@@ -127,23 +127,23 @@ export default function LibraryPage() {
 
   return (
     <PageTransition>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <FadeIn>
           <div>
-            <h1 className="text-2xl font-semibold">Constraint Library</h1>
-            <p className="text-white/80 text-sm mt-1">
+            <h1 className="text-2xl font-bold text-slate-900">Constraint Library</h1>
+            <p className="text-slate-500 text-sm mt-1 font-medium">
               Browse and search your encoded constraints across all libraries
             </p>
           </div>
         </FadeIn>
 
         {/* Library Cards */}
-        <StaggerContainer className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerContainer className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {libraries.map((lib) => (
             <StaggerItem key={lib.id}>
               <HoverCard>
                 <Card
-                  className={`cursor-pointer rounded-2xl border-0 shadow-[var(--shadow-card)] transition-all hover:shadow-[var(--shadow-card-hover)] ${activeLibrary === lib.visibility ? "ring-2 ring-primary/30 shadow-[var(--shadow-card-hover)]" : ""}`}
+                  className={`cursor-pointer rounded-2xl border-slate-200/60 shadow-sm transition-all hover:shadow-md bg-white ${activeLibrary === lib.visibility ? "ring-2 ring-primary/40 border-primary/20" : ""}`}
                   onClick={() =>
                     setActiveLibrary(activeLibrary === lib.visibility ? "all" : lib.visibility)
                   }
@@ -158,27 +158,33 @@ export default function LibraryPage() {
                     }
                   }}
                 >
-                  <CardContent className="p-5">
+                  <CardContent className="p-6">
                     <div className="flex items-start justify-between">
                       <div
-                        className={`rounded-xl bg-gradient-to-br ${iconGradients[lib.visibility]} p-2.5 shadow-lg`}
+                        className={`rounded-xl ${iconGradients[lib.visibility]} p-2.5 shadow-sm border`}
                         aria-hidden="true"
                       >
-                        <lib.icon className="h-5 w-5 text-white" />
+                        <lib.icon className="h-5 w-5" />
                       </div>
                       <Badge
                         variant={visibilityColors[lib.visibility]}
-                        className={lib.visibility === "private" ? "text-white" : ""}
+                        className="font-bold text-[10px] uppercase tracking-wider"
                       >
                         {lib.visibility}
                       </Badge>
                     </div>
-                    <h3 className="font-semibold mt-3 text-sm">{lib.name}</h3>
-                    <p className="text-xs text-muted-foreground mt-1">{lib.description}</p>
-                    <p className="text-2xl font-bold tracking-tight text-primary mt-2">
-                      <span className="sr-only">Count: </span>
-                      {lib.constraintCount}
+                    <h3 className="font-bold mt-4 text-sm text-slate-900">{lib.name}</h3>
+                    <p className="text-xs text-slate-500 mt-1 font-medium leading-relaxed">
+                      {lib.description}
                     </p>
+                    <div className="mt-4 flex items-end justify-between">
+                      <p className="text-3xl font-black tracking-tight text-primary">
+                        {lib.constraintCount}
+                      </p>
+                      <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-tighter mb-1.5">
+                        Rules
+                      </p>
+                    </div>
                   </CardContent>
                 </Card>
               </HoverCard>
@@ -190,13 +196,13 @@ export default function LibraryPage() {
         <FadeIn delay={0.2}>
           <div className="relative max-w-lg">
             <Search
-              className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
               aria-hidden="true"
             />
             <Input
-              placeholder="Search constraints by rule or tag... (vector search)"
+              placeholder="Search constraints by rule or tag..."
               aria-label="Search constraints"
-              className="pl-10 rounded-xl bg-muted/60 border-0"
+              className="pl-11 h-12 rounded-xl bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 shadow-sm font-medium focus-visible:ring-primary/20"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -205,42 +211,61 @@ export default function LibraryPage() {
 
         {/* Constraint List */}
         <FadeIn delay={0.3}>
-          <Card className="rounded-2xl border-0 shadow-[var(--shadow-card)]">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-primary" aria-hidden="true" />
-                Constraints
-                <Badge variant="secondary">{filtered.length}</Badge>
-              </CardTitle>
-              <CardDescription>Reusable rules encoded from AI output rejections</CardDescription>
+          <Card className="rounded-2xl border-slate-200 shadow-sm bg-white overflow-hidden">
+            <CardHeader className="border-b border-slate-50 pb-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <BookOpen className="h-5 w-5 text-primary" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-slate-900 font-bold">Constraints</CardTitle>
+                    <CardDescription className="text-slate-500 font-medium">
+                      Reusable rules encoded from AI output rejections
+                    </CardDescription>
+                  </div>
+                </div>
+                <Badge
+                  variant="secondary"
+                  className="bg-slate-100 text-slate-600 font-bold px-3 py-1 rounded-full border border-slate-200"
+                >
+                  {filtered.length} total
+                </Badge>
+              </div>
             </CardHeader>
-            <CardContent>
-              <StaggerContainer className="space-y-3">
+            <CardContent className="p-0">
+              <StaggerContainer className="divide-y divide-slate-50">
                 {filtered.map((constraint) => (
                   <StaggerItem key={constraint.id}>
-                    <div className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:border-primary/20 hover:bg-primary-50/30 transition-all duration-300">
+                    <div className="flex items-start justify-between gap-6 p-6 hover:bg-slate-50 transition-all duration-300 group">
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-card-foreground">
+                        <p className="text-[15px] font-bold text-slate-900 leading-relaxed group-hover:text-primary transition-colors cursor-pointer">
                           {constraint.rule}
                         </p>
-                        <div className="flex items-center gap-2 mt-2 flex-wrap">
+                        <div className="flex items-center gap-2 mt-4 flex-wrap">
                           {constraint.tags.map((tag) => (
-                            <Badge key={tag} variant="secondary" className="text-[11px]">
+                            <Badge
+                              key={tag}
+                              className="text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition-colors"
+                            >
                               {tag}
                             </Badge>
                           ))}
-                          <Badge variant="outline" className="text-[11px]">
+                          <Badge
+                            variant="outline"
+                            className="text-[10px] font-bold border-slate-200 text-slate-400 bg-white"
+                          >
                             {constraint.source}
                           </Badge>
                         </div>
                       </div>
-                      <div className="text-right shrink-0 space-y-1">
-                        <div className="flex items-center gap-2 justify-end">
-                          <p className="text-sm font-semibold text-primary">
+                      <div className="text-right shrink-0 space-y-3">
+                        <div className="flex items-center gap-3 justify-end">
+                          <p className="text-sm font-extrabold text-slate-900">
                             {constraint.uses} uses
                           </p>
                           <div
-                            className="w-16 h-1.5 rounded-full bg-muted overflow-hidden"
+                            className="w-20 h-2 rounded-full bg-slate-100 overflow-hidden shadow-inner"
                             role="progressbar"
                             aria-valuenow={constraint.uses}
                             aria-valuemin={0}
@@ -248,30 +273,31 @@ export default function LibraryPage() {
                             aria-label={`Constraint use frequency: ${constraint.uses} out of ${MAX_USES}`}
                           >
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-500"
+                              className="h-full rounded-full bg-primary transition-all duration-700 ease-out"
                               style={{
                                 width: `${Math.min((constraint.uses / MAX_USES) * 100, 100)}%`,
                               }}
                             />
                           </div>
                         </div>
-                        <p className="text-xs text-muted-foreground">
-                          Avg: {constraint.quality_avg}/10
-                        </p>
-                        <div className="flex gap-1 justify-end pt-1">
+                        <div className="flex items-center justify-end gap-1.5 text-[11px] text-slate-400 font-bold uppercase tracking-tighter">
+                          Avg Score:{" "}
+                          <span className="text-slate-900">{constraint.quality_avg}/10</span>
+                        </div>
+                        <div className="flex gap-2 justify-end pt-2">
                           <button
-                            className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                            className="h-9 w-9 flex items-center justify-center rounded-xl border border-slate-200 text-slate-400 hover:text-slate-900 hover:bg-white hover:border-slate-300 transition-all shadow-sm cursor-pointer"
                             aria-label="Copy constraint"
                             title="Copy constraint"
                           >
-                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <Copy className="h-4 w-4" aria-hidden="true" />
                           </button>
                           <button
-                            className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                            className="h-9 w-9 flex items-center justify-center rounded-xl border border-slate-200 text-slate-400 hover:text-primary hover:bg-white hover:border-primary/30 transition-all shadow-sm cursor-pointer"
                             aria-label="View details"
                             title="View details"
                           >
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                           </button>
                         </div>
                       </div>

@@ -147,12 +147,12 @@ export default function RejectionsPage() {
     <PageTransition className="space-y-6">
       <FadeIn>
         <div className="flex items-center gap-3 mb-1">
-          <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-0.5 text-[11px] font-semibold text-primary">
-            127 total
+          <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-0.5 text-[11px] font-bold text-primary">
+            127 total rejections
           </span>
         </div>
-        <h1 className="text-2xl font-semibold">Rejections</h1>
-        <p className="text-white text-sm mt-1">
+        <h1 className="text-2xl font-bold text-slate-900">Rejections</h1>
+        <p className="text-slate-500 text-sm mt-1 font-medium">
           All your AI output rejections and encoded constraints
         </p>
       </FadeIn>
@@ -161,23 +161,28 @@ export default function RejectionsPage() {
       <FadeIn delay={0.1} className="flex items-center gap-3 flex-wrap">
         <div className="relative flex-1 max-w-md">
           <Search
-            className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40"
+            className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
             aria-hidden="true"
           />
           <Input
-            placeholder="Search rejections..."
+            placeholder="Search rejections, constraints, or tags..."
             aria-label="Search rejections"
-            className="pl-11 rounded-xl bg-white/10 border-white/10 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:border-primary/40 text-white focus-visible:text-card-foreground placeholder:text-white/40"
+            className="pl-11 rounded-xl bg-white border-slate-200 focus-visible:ring-2 focus-visible:ring-primary/20 text-slate-900 placeholder:text-slate-400 shadow-sm font-medium"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <Button variant="outline" size="md" className="rounded-xl" aria-label="Filter rejections">
-          <Filter className="h-4 w-4" aria-hidden="true" /> Filter{" "}
-          <ChevronDown className="h-3 w-3" aria-hidden="true" />
+        <Button
+          variant="outline"
+          size="md"
+          className="rounded-xl border-slate-200 text-slate-600 font-bold hover:bg-slate-50 shadow-sm"
+          aria-label="Filter rejections"
+        >
+          <Filter className="h-4 w-4 mr-2" aria-hidden="true" /> Filter{" "}
+          <ChevronDown className="h-3 w-3 ml-2 text-slate-400" aria-hidden="true" />
         </Button>
         <select
-          className="h-10 rounded-xl border border-border bg-background px-3 text-sm"
+          className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-600 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
           aria-label="Filter by library"
         >
           <option value="">All Libraries</option>
@@ -187,7 +192,7 @@ export default function RejectionsPage() {
           <option value="enterprise">Enterprise</option>
         </select>
         <select
-          className="h-10 rounded-xl border border-border bg-background px-3 text-sm"
+          className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-600 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
           aria-label="Filter by AI model"
         >
           <option value="">All Models</option>
@@ -198,26 +203,27 @@ export default function RejectionsPage() {
       </FadeIn>
 
       <FadeIn delay={0.15}>
-        <p className="text-sm text-white/60" role="status">
+        <p className="text-sm text-slate-500 font-bold" role="status">
           Showing {filtered.length} rejection{filtered.length !== 1 ? "s" : ""}
         </p>
       </FadeIn>
 
       {/* Rejection List */}
-      <StaggerContainer staggerDelay={0.06} className="space-y-3">
+      <StaggerContainer staggerDelay={0.06} className="space-y-4">
         {filtered.map((rejection) => {
           const isExpanded = expandedId === rejection.id;
           return (
             <StaggerItem key={rejection.id}>
-              <Card className="rounded-2xl border-border-surface hover:bg-secondary hover:border-secondary hover:scale-[1.005] focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary/30 transition-all duration-300 group relative shadow-sm">
-                <CardContent className="p-5">
-                  <div className="flex items-start justify-between gap-4">
+              <Card className="rounded-2xl border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300 group relative bg-white overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="p-5 flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-card-foreground group-hover:text-white transition-colors">
+                      <p className="text-sm font-bold text-slate-900 leading-relaxed group-hover:text-primary transition-colors">
                         {rejection.recognition}
                       </p>
-                      <p className="text-sm text-primary group-hover:text-surface mt-1.5 font-medium transition-colors">
-                        &rarr; {rejection.constraint_rule}
+                      <p className="text-sm text-slate-600 mt-2 font-semibold flex items-start gap-1.5">
+                        <span className="mt-px shrink-0 text-primary/60">&rarr;</span>
+                        {rejection.constraint_rule}
                       </p>
 
                       <AnimatePresence>
@@ -229,46 +235,46 @@ export default function RejectionsPage() {
                             transition={{ duration: 0.25, ease: "easeInOut" }}
                             className="overflow-hidden"
                           >
-                            <div className="mt-4 space-y-3 rounded-xl bg-black/5 group-hover:bg-white/10 p-4 transition-colors">
+                            <div className="mt-5 space-y-4 rounded-xl bg-slate-50 p-5 border border-slate-100">
                               <div>
-                                <p className="text-xs font-medium text-card-foreground/50 group-hover:text-white/50 uppercase tracking-wider">
+                                <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
                                   Original AI Output
                                 </p>
-                                <p className="text-sm mt-1 text-card-foreground group-hover:text-white italic">
+                                <p className="text-[13px] mt-2 text-slate-700 italic font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
                                   &quot;{rejection.original_output}&quot;
                                 </p>
                               </div>
                               <div>
-                                <p className="text-xs font-medium text-card-foreground/50 group-hover:text-white/50 uppercase tracking-wider">
-                                  Business Impact
+                                <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
+                                  Business Impact & Articulation
                                 </p>
-                                <p className="text-sm mt-1 text-card-foreground group-hover:text-white">
+                                <p className="text-sm mt-2 text-slate-700 font-medium leading-relaxed">
                                   {rejection.articulation}
                                 </p>
                               </div>
                               {rejection.supervisor_id && (
-                                <div className="border-t border-border-surface group-hover:border-white/10 pt-3">
-                                  <p className="text-xs font-medium text-card-foreground/50 group-hover:text-white/50 uppercase tracking-wider flex items-center gap-1.5">
+                                <div className="border-t border-slate-200 pt-4">
+                                  <p className="text-[10px] font-extrabold text-emerald-600 uppercase tracking-widest flex items-center gap-1.5">
                                     <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
                                     Supervised Review
                                   </p>
-                                  <p className="text-sm mt-1 text-card-foreground group-hover:text-white">
+                                  <p className="text-sm mt-2 text-slate-700 font-medium">
                                     {rejection.review_notes}
                                   </p>
                                 </div>
                               )}
-                              <div className="border-t border-border-surface group-hover:border-white/10 pt-3">
-                                <p className="text-xs font-medium text-card-foreground/50 group-hover:text-white/50 uppercase tracking-wider flex items-center gap-1.5">
+                              <div className="border-t border-slate-200 pt-4">
+                                <p className="text-[10px] font-extrabold text-rose-600 uppercase tracking-widest flex items-center gap-1.5">
                                   <Timer className="h-3.5 w-3.5" aria-hidden="true" />
                                   Experience Compression
                                 </p>
-                                <div className="flex items-center gap-4 mt-1.5">
-                                  <span className="text-sm font-medium text-card-foreground group-hover:text-white">
+                                <div className="flex items-center gap-6 mt-2">
+                                  <span className="text-sm font-bold text-slate-900">
                                     {rejection.months_compressed} months compressed
                                   </span>
-                                  <span className="text-sm text-card-foreground/60 group-hover:text-white/60">
+                                  <span className="text-sm text-slate-500 font-bold">
                                     Decision density:{" "}
-                                    <span className="font-semibold text-primary group-hover:text-surface">
+                                    <span className="text-primary">
                                       {rejection.decision_density_score}x
                                     </span>
                                   </span>
@@ -279,81 +285,71 @@ export default function RejectionsPage() {
                         )}
                       </AnimatePresence>
 
-                      <div className="flex items-center gap-2 mt-3 flex-wrap">
+                      <div className="flex items-center gap-2 mt-5 flex-wrap">
                         {rejection.tags.map((tag) => (
                           <Badge
                             key={tag}
                             variant="secondary"
-                            className="text-[11px] group-hover:bg-white/20 group-hover:text-white"
+                            className="text-[10px] font-bold bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors"
                           >
                             {tag}
                           </Badge>
                         ))}
                         <Badge
                           variant={statusColors[rejection.status]}
-                          className="text-[11px] group-hover:opacity-90"
+                          className="text-[10px] font-bold"
                         >
                           {rejection.status}
                         </Badge>
                         <Badge
                           variant="outline"
-                          className="text-[11px] group-hover:border-white/30 group-hover:text-white"
+                          className="text-[10px] font-bold border-slate-200 text-slate-400"
                         >
                           {rejection.library_type}
                         </Badge>
                       </div>
                     </div>
 
-                    <div className="text-right shrink-0 space-y-2">
+                    <div className="text-right shrink-0 space-y-3">
                       <Badge
                         variant="outline"
-                        className="text-[11px] group-hover:border-white/30 group-hover:text-white"
+                        className="text-[10px] font-bold border-slate-200 text-slate-500"
                       >
                         {rejection.ai_model}
                       </Badge>
-                      <div className="flex items-center gap-1 text-[11px] text-card-foreground/60 group-hover:text-white/60 justify-end">
+                      <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-bold justify-end uppercase tracking-tighter">
                         <Clock className="h-3 w-3" aria-hidden="true" />
                         {new Date(rejection.timestamp).toLocaleDateString("en-ZA", {
                           day: "numeric",
                           month: "short",
                         })}
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-primary group-hover:text-surface justify-end">
-                        <div
-                          className="h-2 w-2 rounded-full bg-primary group-hover:bg-white"
-                          aria-hidden="true"
-                        />
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 justify-end">
+                        <div className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
                         {rejection.quality_score}/10
                       </div>
-                      <div className="flex items-center justify-end gap-1 text-[11px] text-rose-600 group-hover:text-white font-medium">
+                      <div className="flex items-center justify-end gap-1.5 text-[11px] text-rose-600 font-bold">
                         <Timer className="h-3 w-3" aria-hidden="true" />
                         {rejection.months_compressed}mo
                       </div>
-                      {rejection.supervisor_id && (
-                        <div className="flex justify-end">
-                          <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-emerald-100/50 text-emerald-800 border border-emerald-200 text-[11px] font-medium group-hover:bg-white/20 group-hover:text-white group-hover:border-transparent">
-                            <UserCheck className="h-3 w-3" aria-hidden="true" />
-                            Reviewed
-                          </span>
-                        </div>
-                      )}
-                      <div className="flex items-center gap-1 justify-end pt-1">
+
+                      <div className="flex items-center gap-1 justify-end pt-2">
                         <button
                           onClick={() => setExpandedId(isExpanded ? null : rejection.id)}
-                          className="p-2 rounded-lg hover:bg-black/10 group-hover:hover:bg-white/20 text-card-foreground/60 group-hover:text-white/60 group-hover:hover:text-white transition-colors cursor-pointer"
+                          className="p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-900 transition-all cursor-pointer shadow-sm border border-transparent hover:border-slate-200"
                           aria-label={isExpanded ? "Hide details" : "View details"}
                           aria-expanded={isExpanded}
                         >
                           <Eye className="h-4 w-4" aria-hidden="true" />
                         </button>
                         <button
-                          className="p-2 rounded-lg hover:bg-black/10 group-hover:hover:bg-white/20 text-card-foreground/60 group-hover:text-white/60 group-hover:hover:text-white transition-colors cursor-pointer"
+                          className="p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-900 transition-all cursor-pointer shadow-sm border border-transparent hover:border-slate-200"
                           aria-label="Share to Commons"
                         >
                           <Share2 className="h-4 w-4" aria-hidden="true" />
                         </button>
                         <button
-                          className="p-2 rounded-lg hover:bg-black/10 group-hover:hover:bg-white/20 text-card-foreground/60 group-hover:text-white/60 group-hover:hover:text-white transition-colors cursor-pointer"
+                          className="p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-900 transition-all cursor-pointer shadow-sm border border-transparent hover:border-slate-200"
                           aria-label="More options"
                         >
                           <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
