@@ -75,8 +75,8 @@ export default function LandingPage() {
             Turn every AI rejection into a <span className="text-primary">reusable constraint</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white leading-relaxed">
-            The Taste Engine captures your judgment when AI gets it wrong, encodes it as searchable
-            constraints, and makes your expertise auditable, scalable, and sharable.
+            Capture AI mistakes. Encode your standards. Compress years of experience into verified
+            expertise.
           </p>
           <div className="mt-8 flex items-center justify-center gap-4">
             <Link href="/auth/signup">
