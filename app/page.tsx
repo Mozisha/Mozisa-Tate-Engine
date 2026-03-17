@@ -98,7 +98,8 @@ export default function LandingPage() {
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="text-2xl font-semibold sm:text-3xl">The Mozisha Judgment Loop</h2>
           <p className="mt-2 text-white/80">
-            A systematic process that turns human oversight into institutional knowledge
+            A systematic process that turns human judgment into verifiable experience and reusable
+            knowledge{" "}
           </p>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {[
