@@ -197,9 +197,6 @@ export default function JudgmentLoopPage() {
           <div className="flex items-start justify-between">
             <div>
               <h1 className="text-2xl font-semibold">Judgment Loop</h1>
-              <p className="text-white text-sm mt-1">
-                Complete all 6 steps to compress experience and build your portfolio
-              </p>
             </div>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5 text-sm">

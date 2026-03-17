@@ -37,12 +37,6 @@ export default function LoginPage() {
             </div>
           </Link>
           <h1 className="text-2xl font-semibold">Welcome back</h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            Sign in to your Mozisha Taste Engine account
-          </p>
-          <p className="text-xs text-primary mt-2 bg-primary-light rounded-lg px-3 py-1.5 inline-block">
-            Demo mode — any email &amp; password will work
-          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
