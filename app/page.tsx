@@ -20,7 +20,7 @@ const features = [
     icon: Shield,
     title: "Private by Default",
     description:
-      "Complete data isolation per organisation. Row-level security, encryption, and Cape Town data sovereignty.",
+      "Complete data isolation per organisation. Row-level security, encryption, and  data sovereignty.",
   },
   {
     icon: Briefcase,
@@ -82,11 +82,6 @@ export default function LandingPage() {
             <Link href="/auth/signup">
               <Button variant="primary" size="lg">
                 Start Building Your Taste Bar <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="/dashboard">
-              <Button variant="outline" size="lg">
-                View Demo Dashboard
               </Button>
             </Link>
           </div>
