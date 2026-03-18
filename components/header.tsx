@@ -62,7 +62,7 @@ export function Header() {
             <Search className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>
 
-          <Button
+          {/* <Button
             variant="secondary"
             size="md"
             onClick={() => setShowLogDialog(true)}
@@ -70,7 +70,7 @@ export function Header() {
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span className="hidden md:inline">Log Rejection</span>
-          </Button>
+          </Button> */}
 
           {/* Mobile FAB for log rejection */}
           <Button

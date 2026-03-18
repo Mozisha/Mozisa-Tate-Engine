@@ -147,7 +147,7 @@ export default function LandingPage() {
             {[
               {
                 step: "01",
-                label: "Intent Statement",
+                label: "Set Intent",
                 desc: "Define clear parameters and goals before AI execution begins.",
                 icon: FileText,
               },

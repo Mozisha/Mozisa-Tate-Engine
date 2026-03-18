@@ -30,41 +30,41 @@ import { useState } from "react";
 const STEPS = [
   {
     key: "intent_statement",
-    label: "Intent Statement",
-    description: "Humans decide what matters before AI is used",
-    signal: "Problem framing, clarity of thinking, responsibility awareness",
+    label: "Set Intent",
+    description: "Define the human goal before the AI starts.",
+    clues: "Problem framing, clarity of thinking, responsibility awareness",
     icon: Target,
     color: "bg-purple-100 text-purple-600",
   },
   {
     key: "ai_execution",
-    label: "AI Execution",
-    description: "AI accelerates execution; humans remain accountable",
-    signal: "Ability to orchestrate AI without dependency",
+    label: "Execute",
+    description: "Orchestrate your AI models.",
+    clues: "Ability to orchestrate AI without dependency",
     icon: Bot,
     color: "bg-blue-100 text-blue-600",
   },
   {
     key: "decision_log",
-    label: "Decision & Reasoning Log",
-    description: "Judgment is documented, not assumed",
-    signal: "Judgment quality, reasoning under uncertainty, transparency",
+    label: "Critique & Reject",
+    description: "Log exactly why the AI's output wasn't good enough.",
+    clues: "Judgment quality, reasoning under uncertainty, transparency",
     icon: FileText,
     color: "bg-amber-100 text-amber-600",
   },
   {
     key: "output_critique",
-    label: "Structured AI Output Critique",
-    description: "AI outputs are challenged, not consumed",
-    signal: "Critical thinking, statistical judgment, ethical awareness",
+    label: "Encode",
+    description: 'Turn that rejection into a reusable rule (your "Taste Bar").',
+    clues: "Critical thinking, statistical judgment, ethical awareness",
     icon: XCircle,
     color: "bg-orange-100 text-orange-600",
   },
   {
     key: "portfolio_evidence",
-    label: "Portfolio Evidence",
-    description: "Experience becomes employability",
-    signal: "Employer trust, readiness for real work, evidence of experience",
+    label: "Prove It",
+    description: "Auto-generate a verified portfolio of your AI judgment.",
+    clues: "Employer trust, readiness for real work, evidence of experience",
     icon: Briefcase,
     color: "bg-pink-100 text-pink-600",
   },
@@ -108,7 +108,7 @@ export default function JudgmentLoopPage() {
   const [activeStep, setActiveStep] = useState(0);
   const [loopStarted, setLoopStarted] = useState(false);
 
-  // Step 1: Intent Statement
+  // Step 1: Set Intent
   const [intentTitle, setIntentTitle] = useState("");
   const [successCriteria, setSuccessCriteria] = useState("");
   const [constraints, setConstraints] = useState("");
@@ -428,20 +428,20 @@ export default function JudgmentLoopPage() {
                           <Info className="h-4 w-4 text-primary" aria-hidden="true" />
                           <span className="text-[13px] text-slate-600 font-bold">
                             <span className="text-slate-400 uppercase tracking-tighter mr-1">
-                              Signal:
+                              clues:
                             </span>
-                            {STEPS[activeStep].signal}
+                            {STEPS[activeStep].clues}
                           </span>
                         </div>
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent className="p-10 pt-8 space-y-8">
-                    {/* ===================== Step 1: Intent Statement ===================== */}
+                    {/* ===================== Step 1: Set Intent ===================== */}
                     {activeStep === 0 && (
                       <div className="space-y-8" role="form" aria-labelledby="step-1-title">
                         <h3 id="step-1-title" className="sr-only">
-                          Intent Statement Form
+                          Set Intent Form
                         </h3>
                         <div className="rounded-2xl bg-primary/5 border border-primary/10 p-5">
                           <p className="text-sm font-bold text-primary flex items-center gap-3">
@@ -585,7 +585,7 @@ export default function JudgmentLoopPage() {
                             htmlFor="ai-prompt"
                             className="block text-xs font-black text-slate-400 uppercase tracking-widest"
                           >
-                            Prompt Sent
+                            Copy and paste the prompt you used on the AI.
                           </label>
                           <Textarea
                             id="ai-prompt"
@@ -601,7 +601,7 @@ export default function JudgmentLoopPage() {
                             htmlFor="ai-output"
                             className="block text-xs font-black text-slate-400 uppercase tracking-widest"
                           >
-                            AI Output Received
+                            Copy and paste the AI response .
                           </label>
                           <Textarea
                             id="ai-output"
@@ -615,11 +615,11 @@ export default function JudgmentLoopPage() {
                       </div>
                     )}
 
-                    {/* ===================== Step 3: Decision & Reasoning Log ===================== */}
+                    {/* ===================== Step 3: Critique & Reject ===================== */}
                     {activeStep === 2 && (
                       <div className="space-y-8" role="form" aria-labelledby="step-3-title">
                         <h3 id="step-3-title" className="sr-only">
-                          Decision & Reasoning Log Form
+                          Critique & Reject Form
                         </h3>
                         <div className="rounded-2xl bg-slate-50 border border-slate-200 p-6 shadow-inner relative overflow-hidden group">
                           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">
@@ -713,11 +713,11 @@ export default function JudgmentLoopPage() {
                       </div>
                     )}
 
-                    {/* ===================== Step 4: Structured AI Output Critique ===================== */}
+                    {/* ===================== Step 4: Encode ===================== */}
                     {activeStep === 3 && (
                       <div className="space-y-8" role="form" aria-labelledby="step-4-title">
                         <h3 id="step-4-title" className="sr-only">
-                          Structured AI Output Critique Form
+                          Encode Form
                         </h3>
                         <div className="rounded-2xl bg-orange-50 border border-orange-100 p-5">
                           <p className="text-sm font-bold text-orange-700 flex items-center gap-3">
@@ -797,7 +797,7 @@ export default function JudgmentLoopPage() {
                             className="block text-sm font-black text-primary uppercase tracking-widest flex items-center gap-2"
                           >
                             <BookOpen className="h-4 w-4" />
-                            Encoded Constraint Rule
+                            Taste Bar Rule
                           </label>
                           <Textarea
                             id="constraint-rule"
@@ -811,11 +811,11 @@ export default function JudgmentLoopPage() {
                       </div>
                     )}
 
-                    {/* ===================== Step 5: Portfolio Evidence ===================== */}
+                    {/* ===================== Step 5: Prove It ===================== */}
                     {activeStep === 4 && (
                       <div className="space-y-8" role="form" aria-labelledby="step-5-title">
                         <h3 id="step-5-title" className="sr-only">
-                          Portfolio Evidence Form
+                          Prove It Form
                         </h3>
                         <div className="rounded-3xl bg-slate-900 p-10 border border-slate-800 space-y-8 shadow-2xl relative overflow-hidden group">
                           <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:scale-110 transition-transform">
@@ -823,7 +823,7 @@ export default function JudgmentLoopPage() {
                           </div>
                           <div className="flex items-center justify-between relative z-10">
                             <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">
-                              Portfolio Proof-of-Work
+                              Verified Portfolio Proof
                             </p>
                             <Badge
                               variant="success"
@@ -836,7 +836,7 @@ export default function JudgmentLoopPage() {
                           <div className="space-y-6 relative z-10">
                             <div>
                               <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">
-                                Decision Context
+                                Action
                               </p>
                               <p className="text-2xl font-extrabold text-white tracking-tight">
                                 {intentTitle}
@@ -872,7 +872,7 @@ export default function JudgmentLoopPage() {
 
                             <div className="bg-white/5 p-6 rounded-2xl border border-white/5 group-hover:bg-white/10 transition-colors duration-500">
                               <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-3">
-                                Judgment Constraint Rule
+                                Taste Bar Rule
                               </p>
                               <p className="text-xl font-bold text-white italic leading-relaxed">
                                 &ldquo;{constraintRule}&rdquo;

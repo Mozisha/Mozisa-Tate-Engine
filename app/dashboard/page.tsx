@@ -374,7 +374,7 @@ export default function DashboardPage() {
               className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6"
             >
               {[
-                { step: "Intent Statements", count: 14, color: "bg-blue-100 text-blue-600" },
+                { step: "Set Intents", count: 14, color: "bg-blue-100 text-blue-600" },
                 { step: "AI Executions", count: 23, color: "bg-cyan-100 text-cyan-600" },
                 { step: "Decision Logs", count: 19, color: "bg-amber-100 text-amber-600" },
                 { step: "Output Critiques", count: 18, color: "bg-orange-100 text-orange-600" },
