@@ -110,7 +110,6 @@ export default function JudgmentLoopPage() {
 
   // Step 1: Intent Statement
   const [intentTitle, setIntentTitle] = useState("");
-  const [intentDescription, setIntentDescription] = useState("");
   const [successCriteria, setSuccessCriteria] = useState("");
   const [constraints, setConstraints] = useState("");
   const [harmIfWrong, setHarmIfWrong] = useState("");
@@ -143,8 +142,9 @@ export default function JudgmentLoopPage() {
       case 0:
         return (
           intentTitle.trim().length > 0 &&
-          intentDescription.trim().length > 0 &&
-          successCriteria.trim().length > 0
+          successCriteria.trim().length > 0 &&
+          constraints.trim().length > 0 &&
+          harmIfWrong.trim().length > 0
         );
       case 1:
         return aiModel.length > 0 && aiOutput.trim().length > 0;
@@ -172,7 +172,6 @@ export default function JudgmentLoopPage() {
     setLoopStarted(false);
     setCompleted(false);
     setIntentTitle("");
-    setIntentDescription("");
     setSuccessCriteria("");
     setConstraints("");
     setHarmIfWrong("");
