@@ -473,35 +473,32 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="relative">
-            {loopSteps.length === 0 ? (
-              <div className="text-center py-8">
-                <Sparkles className="h-8 w-8 text-slate-300 mx-auto mb-3" />
-                <p className="text-sm font-bold text-slate-500">No loop progress yet</p>
-                <p className="text-xs text-slate-400 mt-1">
-                  Start the judgment loop to track your progress
-                </p>
-              </div>
-            ) : (
-              <StaggerContainer
-                staggerDelay={0.08}
-                className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6"
-              >
-                {loopSteps.map((item) => (
-                  <StaggerItem key={item.step}>
-                    <div className="text-center group cursor-pointer">
-                      <div
-                        className={`mx-auto h-14 w-14 rounded-2xl ${item.color} flex items-center justify-center font-extrabold text-xl shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300`}
-                      >
-                        <AnimatedNumber value={String(item.count)} />
-                      </div>
-                      <p className="text-[11px] text-slate-500 mt-3 font-bold leading-tight uppercase tracking-tighter">
-                        {item.step}
-                      </p>
+            <StaggerContainer
+              staggerDelay={0.08}
+              className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6"
+            >
+              {[
+                { step: "Set Intents", count: 14, color: "bg-blue-100 text-blue-600" },
+                { step: "AI Executions", count: 23, color: "bg-cyan-100 text-cyan-600" },
+                { step: "Decision Logs", count: 19, color: "bg-amber-100 text-amber-600" },
+                { step: "Output Critiques", count: 18, color: "bg-orange-100 text-orange-600" },
+                { step: "Supervised Reviews", count: 11, color: "bg-emerald-100 text-emerald-600" },
+                { step: "Portfolio Evidence", count: 8, color: "bg-rose-100 text-rose-600" },
+              ].map((item, i) => (
+                <StaggerItem key={item.step}>
+                  <div className="text-center group cursor-pointer">
+                    <div
+                      className={`mx-auto h-14 w-14 rounded-2xl ${item.color} flex items-center justify-center font-extrabold text-xl shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300`}
+                    >
+                      <AnimatedNumber value={String(item.count)} />
                     </div>
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
-            )}
+                    <p className="text-[11px] text-slate-500 mt-3 font-bold leading-tight uppercase tracking-tighter">
+                      {item.step}
+                    </p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
           </CardContent>
         </Card>
       </FadeIn>

@@ -11,7 +11,7 @@ function Badge({ className, variant = "default", ...props }: BadgeProps) {
       className={cn(
         "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors",
         {
-          "bg-muted text-white/80": variant === "default",
+          "bg-muted text-muted-foreground": variant === "default",
           "bg-primary text-white": variant === "primary",
           "bg-secondary text-white": variant === "secondary",
           "border border-border text-card-foreground": variant === "outline",

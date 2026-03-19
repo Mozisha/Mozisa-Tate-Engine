@@ -72,17 +72,6 @@ export function Header() {
             <span className="hidden md:inline">Log Rejection</span>
           </Button> */}
 
-          {/* Mobile FAB for log rejection */}
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={() => setShowLogDialog(true)}
-            className="rounded-xl shadow-md shadow-secondary/20 sm:hidden"
-            aria-label="Log rejection"
-          >
-            <Plus className="h-5 w-5" aria-hidden="true" />
-          </Button>
-
           <button
             className="relative rounded-xl p-2.5 text-slate-600 hover:bg-white/40 hover:text-slate-900 transition-all cursor-pointer"
             aria-label="View notifications"

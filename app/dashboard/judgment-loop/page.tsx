@@ -478,17 +478,19 @@ export default function JudgmentLoopPage() {
                         </div>
                         <div className="hidden xl:block text-left min-w-0">
                           <p
-                            className={`text-[11px] font-extrabold truncate uppercase tracking-tight ${isCurrent || isCompleted ? "text-inherit" : "text-slate-400"}`}
+                            className={`text-[11px] font-extrabold truncate uppercase tracking-tight ${isCurrent || isCompleted ? "text-inherit" : "text-slate-800"}`}
                           >
                             {step.label}
                           </p>
                         </div>
                       </button>
                       {i < STEPS.length - 1 && (
-                        <ChevronRight
-                          className={`h-4 w-4 mx-1 shrink-0 ${isCompleted ? "text-emerald-500" : "text-slate-200"}`}
-                          aria-hidden="true"
-                        />
+                        <div className="flex items-center justify-center px-1">
+                          <ChevronRight
+                            className={`h-5 w-5 shrink-0 ${isCompleted ? "text-emerald-500" : "text-slate-900"}`}
+                            aria-hidden="true"
+                          />
+                        </div>
                       )}
                     </div>
                   );
