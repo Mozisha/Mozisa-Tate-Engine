@@ -22,6 +22,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { api } from "@/lib/api";
 
 const navItems = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -52,6 +53,21 @@ export function Sidebar() {
   const { logout, user } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [monthsCompressed, setMonthsCompressed] = useState(0);
+  const [totalRejections, setTotalRejections] = useState(0);
+
+  useEffect(() => {
+    api
+      .get<{
+        totalRejections: number;
+        totalMonthsCompressed: number;
+      }>("/dashboard/stats")
+      .then((data) => {
+        setMonthsCompressed(data.totalMonthsCompressed ?? 0);
+        setTotalRejections(data.totalRejections ?? 0);
+      })
+      .catch(() => {});
+  }, []);
 
   // Prevent scroll when mobile menu is open
   useEffect(() => {
@@ -165,23 +181,23 @@ export function Sidebar() {
               Experience Compression
             </p>
             <p className="text-[11px] text-slate-300 mt-1 leading-snug relative z-10">
-              4.7 months compressed from 127 rejections
+              {monthsCompressed} months compressed from {totalRejections} rejections
             </p>
             <div
               className="mt-3 h-1.5 rounded-full bg-white/10 overflow-hidden relative z-10"
               role="progressbar"
-              aria-valuenow={4.7}
+              aria-valuenow={monthsCompressed}
               aria-valuemin={0}
               aria-valuemax={18}
               aria-label="Experience compression progress"
             >
               <div
                 className="h-full rounded-full bg-primary transition-all duration-500"
-                style={{ width: `${(4.7 / 18) * 100}%` }}
+                style={{ width: `${(monthsCompressed / 18) * 100}%` }}
               />
             </div>
             <p className="text-[10px] text-slate-400 mt-1 relative z-10 font-medium">
-              4.7 / 18 months target
+              {monthsCompressed} / 18 months target
             </p>
           </section>
         </div>
@@ -221,7 +237,8 @@ export function Sidebar() {
               className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white text-xs font-bold shadow-sm"
               aria-hidden="true"
             >
-              {user.email?.substring(0, 2).toUpperCase() || "ME"}
+              {(user.firstName?.[0] ?? "").toUpperCase() +
+                (user.lastName?.[0] ?? "").toUpperCase() || "ME"}
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-[11px] font-bold truncate text-slate-900">{user.email}</p>
