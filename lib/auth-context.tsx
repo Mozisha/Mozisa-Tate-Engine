@@ -2,58 +2,67 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import type { User } from "@/types";
-
-const MOCK_USER: User = {
-  id: "mock-user-001",
-  email: "",
-  org_id: "org-uwc-001",
-  role: "orchestrator",
-  library_visibility: "personal",
-  organisation: {
-    id: "org-uwc-001",
-    name: "University of the Western Cape",
-    type: "university",
-    created_at: "2026-01-15T00:00:00Z",
-  },
-};
+import type { User, AuthResponse } from "@/types";
+import { api, setTokens, clearTokens } from "@/lib/api";
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string) => void;
-  signup: (email: string, password: string, name: string, role: string, org: string) => void;
+  error: string | null;
+  login: (email: string, password: string) => Promise<void>;
+  signup: (dto: {
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    role: string;
+    orgName: string;
+    orgType: string;
+  }) => Promise<void>;
   logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
   loading: true,
-  login: () => {},
-  signup: () => {},
+  error: null,
+  login: async () => {},
+  signup: async () => {},
   logout: () => {},
 });
 
-function getStoredUser(): User | null {
-  if (typeof window === "undefined") return null;
-  const stored = localStorage.getItem("te_mock_user");
-  if (!stored) return null;
-  return JSON.parse(stored) as User;
-}
-
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(getStoredUser);
-  const loading = false;
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
   const pathname = usePathname();
 
+  // On mount, check for existing token and fetch user
+  useEffect(() => {
+    async function init() {
+      const token = typeof window !== "undefined" ? localStorage.getItem("te_access_token") : null;
+      if (!token) return;
+
+      try {
+        const u = await api.get<User>("/users/me");
+        setUser(u);
+      } catch {
+        clearTokens();
+      }
+    }
+
+    init().finally(() => setLoading(false));
+  }, []);
+
+  // Route protection
   useEffect(() => {
     if (loading) return;
-    const isAuthPage = pathname.startsWith("/auth");
+    const isAuthPage = pathname === "/login" || pathname === "/signup";
     const isDashboard = pathname.startsWith("/dashboard");
 
     if (!user && isDashboard) {
-      router.replace("/auth/login");
+      router.replace("/login");
     }
     if (user && isAuthPage) {
       router.replace("/dashboard");
@@ -61,44 +70,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user, loading, pathname, router]);
 
   const login = useCallback(
-    (email: string, _password: string) => {
-      void _password;
-      const mockUser = { ...MOCK_USER, email };
-      localStorage.setItem("te_mock_user", JSON.stringify(mockUser));
-      setUser(mockUser);
+    async (email: string, password: string) => {
+      setError(null);
+      const res = await api.post<AuthResponse>("/auth/login", { email, password });
+      setTokens(res.accessToken, res.refreshToken);
+      setUser(res.user);
       router.push("/dashboard");
     },
     [router]
   );
 
   const signup = useCallback(
-    (email: string, _password: string, _name: string, role: string, org: string) => {
-      void _password;
-      void _name;
-      const mockUser: User = {
-        ...MOCK_USER,
-        email,
-        role: (role as User["role"]) || "student",
-        organisation: {
-          ...MOCK_USER.organisation!,
-          name: org || "University of the Western Cape",
-        },
-      };
-      localStorage.setItem("te_mock_user", JSON.stringify(mockUser));
-      setUser(mockUser);
+    async (dto: {
+      email: string;
+      password: string;
+      firstName: string;
+      lastName: string;
+      role: string;
+      orgName: string;
+      orgType: string;
+    }) => {
+      setError(null);
+      const res = await api.post<AuthResponse>("/auth/signup", dto);
+      setTokens(res.accessToken, res.refreshToken);
+      setUser(res.user);
       router.push("/dashboard");
     },
     [router]
   );
 
   const logout = useCallback(() => {
-    localStorage.removeItem("te_mock_user");
+    clearTokens();
     setUser(null);
-    router.push("/auth/login");
+    router.push("/login");
   }, [router]);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, signup, logout }}>
+    <AuthContext.Provider value={{ user, loading, error, login, signup, logout }}>
       {children}
     </AuthContext.Provider>
   );

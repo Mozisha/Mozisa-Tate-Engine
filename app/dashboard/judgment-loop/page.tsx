@@ -24,8 +24,18 @@ import {
   Info,
   Award,
   BookOpen,
+  RefreshCw,
+  ChevronDown,
+  ChevronUp,
+  History,
+  Loader2,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
+import { useToast } from "@/lib/toast-context";
+import { JudgmentLoopSkeleton } from "@/components/skeletons";
+import type { JudgmentLoop, JudgmentLoopProgress } from "@/types";
 
 const STEPS = [
   {
@@ -70,43 +80,37 @@ const STEPS = [
   },
 ] as const;
 
-// Mock completed loops
-const completedLoops = [
-  {
-    id: "loop-1",
-    intent: "Design mobile money integration for Kenyan market",
-    aiModel: "Claude Opus 4",
-    decision: "reject" as const,
-    constraint: "Always consider M-Pesa as primary payment rail in East African fintech",
-    supervisor: "Dr. Amara Okafor",
-    monthsCompressed: 0.15,
-    completedAt: "2 hours ago",
-  },
-  {
-    id: "loop-2",
-    intent: "Create deployment architecture for SA enterprise client",
-    aiModel: "GPT-4o",
-    decision: "reject" as const,
-    constraint: "Include offline-first capabilities for Sub-Saharan deployment contexts",
-    supervisor: "Prof. Thabo Mbeki",
-    monthsCompressed: 0.18,
-    completedAt: "5 hours ago",
-  },
-  {
-    id: "loop-3",
-    intent: "Draft compliance requirements for pan-African SaaS",
-    aiModel: "Claude Sonnet 4",
-    decision: "partial" as const,
-    constraint: "Include POPIA and relevant African data protection frameworks alongside GDPR",
-    supervisor: null,
-    monthsCompressed: 0.1,
-    completedAt: "1 day ago",
-  },
-];
+interface CycleRecord {
+  cycle: number;
+  aiModel: string;
+  prompt: string;
+  output: string;
+  decision: "accept" | "reject" | "partial";
+  reasoning: string;
+  constraintRule: string;
+}
 
 export default function JudgmentLoopPage() {
+  useAuth();
+  const { toast } = useToast();
   const [activeStep, setActiveStep] = useState(0);
   const [loopStarted, setLoopStarted] = useState(false);
+
+  // API state
+  const [loopId, setLoopId] = useState<string | null>(null);
+  const [completedLoopsData, setCompletedLoopsData] = useState<JudgmentLoop[]>([]);
+  const [completedLoopsLoading, setCompletedLoopsLoading] = useState(true);
+  const [completedLoopsError, setCompletedLoopsError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<JudgmentLoopProgress | null>(null);
+  const [progressLoading, setProgressLoading] = useState(true);
+  const [progressError, setProgressError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  // Cycle tracking
+  const [currentCycle, setCurrentCycle] = useState(1);
+  const [cycleHistory, setCycleHistory] = useState<CycleRecord[]>([]);
+  const [showCycleChoice, setShowCycleChoice] = useState(false);
+  const [showCycleHistory, setShowCycleHistory] = useState(false);
 
   // Step 1: Set Intent
   const [intentTitle, setIntentTitle] = useState("");
@@ -137,7 +141,41 @@ export default function JudgmentLoopPage() {
 
   const [completed, setCompleted] = useState(false);
 
+  // Fetch completed loops from API
+  const fetchCompletedLoops = useCallback(async () => {
+    setCompletedLoopsLoading(true);
+    setCompletedLoopsError(null);
+    try {
+      const res = await api.get<{ data: JudgmentLoop[] }>("/judgment-loops?limit=10");
+      setCompletedLoopsData(res.data ?? []);
+    } catch (err) {
+      setCompletedLoopsError(err instanceof Error ? err.message : "Failed to load completed loops");
+    } finally {
+      setCompletedLoopsLoading(false);
+    }
+  }, []);
+
+  // Fetch progress stats from API
+  const fetchProgress = useCallback(async () => {
+    setProgressLoading(true);
+    setProgressError(null);
+    try {
+      const data = await api.get<JudgmentLoopProgress>("/judgment-loops/progress");
+      setProgress(data);
+    } catch (err) {
+      setProgressError(err instanceof Error ? err.message : "Failed to load progress");
+    } finally {
+      setProgressLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchCompletedLoops();
+    fetchProgress();
+  }, [fetchCompletedLoops, fetchProgress]);
+
   function canAdvance(): boolean {
+    if (submitting) return false;
     switch (activeStep) {
       case 0:
         return (
@@ -159,11 +197,141 @@ export default function JudgmentLoopPage() {
     }
   }
 
-  function handleNext() {
+  function saveCycleToHistory() {
+    setCycleHistory((prev) => [
+      ...prev,
+      {
+        cycle: currentCycle,
+        aiModel,
+        prompt: aiPrompt,
+        output: aiOutput,
+        decision,
+        reasoning,
+        constraintRule,
+      },
+    ]);
+  }
+
+  function resetCycleFields() {
+    setAiModel("");
+    setAiPrompt("");
+    setAiOutput("");
+    setDecision("reject");
+    setReasoning("");
+    setAiInfluence("");
+    setCritiqueLogical("");
+    setCritiqueAssumptions("");
+    setCritiqueBias("");
+    setCritiqueBlindSpots("");
+    setConstraintRule("");
+  }
+
+  function handleCycleRetry() {
+    saveCycleToHistory();
+    resetCycleFields();
+    setCurrentCycle((c) => c + 1);
+    setActiveStep(1);
+    setShowCycleChoice(false);
+  }
+
+  function handleCycleContinue() {
+    setActiveStep(4);
+    setShowCycleChoice(false);
+  }
+
+  async function advanceLoopStep(stepBody: Record<string, unknown>) {
+    if (!loopId) return;
+    setSubmitting(true);
+    try {
+      await api.post(`/judgment-loops/${loopId}/advance`, stepBody);
+    } catch (err) {
+      console.error("Failed to advance loop step:", err);
+      // Allow the user to continue even if the API call fails
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleNext() {
+    if (activeStep === 1) {
+      // Advancing from AI Execution step
+      await advanceLoopStep({
+        aiModelUsed: aiModel,
+        promptSent: aiPrompt,
+        outputReceived: aiOutput,
+      });
+    }
+
+    if (activeStep === 2) {
+      // Advancing from Decision Log step
+      await advanceLoopStep({
+        decision,
+        reasoning,
+        aiInfluence,
+      });
+    }
+
+    if (activeStep === 3) {
+      // Advancing from Output Critique / Encode step
+      await advanceLoopStep({
+        logicalCoherence: critiqueLogical,
+        modelAssumptions: critiqueAssumptions,
+        biasLeakage: critiqueBias,
+        blindSpots: critiqueBlindSpots,
+        constraintRule,
+      });
+
+      // After Encode step — decision-based routing
+      if (decision === "reject") {
+        handleCycleRetry();
+        return;
+      } else if (decision === "accept") {
+        handleCycleContinue();
+        return;
+      } else if (decision === "partial") {
+        setShowCycleChoice(true);
+        return;
+      }
+    }
+
+    if (activeStep === 4) {
+      // Advancing from Portfolio Evidence step
+      await advanceLoopStep({
+        whatWorked,
+        whatFailed,
+      });
+    }
+
     if (activeStep < 4) {
       setActiveStep(activeStep + 1);
     } else {
       setCompleted(true);
+      toast("Judgment loop completed!", "success");
+      // Refresh data after completing a loop
+      fetchCompletedLoops();
+      fetchProgress();
+    }
+  }
+
+  async function handleBeginLoop() {
+    setSubmitting(true);
+    try {
+      const data = await api.post<JudgmentLoop>("/judgment-loops", {
+        title: intentTitle,
+        successCriteria,
+        constraints,
+        harmIfWrong,
+      });
+      setLoopId(data.id);
+      setLoopStarted(true);
+      setActiveStep(1);
+      toast("Judgment loop started", "success");
+    } catch {
+      toast("Could not save loop to server — continuing locally", "warning");
+      setLoopStarted(true);
+      setActiveStep(1);
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -171,6 +339,11 @@ export default function JudgmentLoopPage() {
     setActiveStep(0);
     setLoopStarted(false);
     setCompleted(false);
+    setLoopId(null);
+    setCurrentCycle(1);
+    setCycleHistory([]);
+    setShowCycleChoice(false);
+    setShowCycleHistory(false);
     setIntentTitle("");
     setSuccessCriteria("");
     setConstraints("");
@@ -190,6 +363,28 @@ export default function JudgmentLoopPage() {
     setWhatFailed("");
   }
 
+  function formatRelativeTime(dateStr?: string): string {
+    if (!dateStr) return "";
+    const date = new Date(dateStr);
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    if (diffMins < 1) return "just now";
+    if (diffMins < 60) return `${diffMins} min ago`;
+    const diffHours = Math.floor(diffMins / 60);
+    if (diffHours < 24) return `${diffHours} hour${diffHours === 1 ? "" : "s"} ago`;
+    const diffDays = Math.floor(diffHours / 24);
+    return `${diffDays} day${diffDays === 1 ? "" : "s"} ago`;
+  }
+
+  if (completedLoopsLoading && progressLoading) {
+    return (
+      <PageTransition>
+        <JudgmentLoopSkeleton />
+      </PageTransition>
+    );
+  }
+
   return (
     <PageTransition>
       <div className="space-y-6">
@@ -207,7 +402,15 @@ export default function JudgmentLoopPage() {
                   <Timer className="h-5 w-5 text-rose-600" />
                 </div>
                 <div>
-                  <p className="text-lg font-extrabold text-slate-900 leading-none">42</p>
+                  {progressLoading ? (
+                    <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
+                  ) : progressError ? (
+                    <p className="text-lg font-extrabold text-slate-300 leading-none">--</p>
+                  ) : (
+                    <p className="text-lg font-extrabold text-slate-900 leading-none">
+                      {progress?.completedLoops ?? 0}
+                    </p>
+                  )}
                   <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
                     loops completed
                   </p>
@@ -219,7 +422,15 @@ export default function JudgmentLoopPage() {
                   <Zap className="h-5 w-5 text-cyan-600" />
                 </div>
                 <div>
-                  <p className="text-lg font-extrabold text-slate-900 leading-none">4.7mo</p>
+                  {progressLoading ? (
+                    <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
+                  ) : progressError ? (
+                    <p className="text-lg font-extrabold text-slate-300 leading-none">--</p>
+                  ) : (
+                    <p className="text-lg font-extrabold text-slate-900 leading-none">
+                      {(progress?.totalMonthsCompressed ?? 0).toFixed(1)}mo
+                    </p>
+                  )}
                   <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
                     compressed
                   </p>
@@ -350,7 +561,7 @@ export default function JudgmentLoopPage() {
                     <p className="text-slate-600 mt-4 text-xl font-medium">
                       You&apos;ve completed a full 6-step Judgment Loop cycle.
                     </p>
-                    <div className="flex items-center justify-center gap-16 mt-12 bg-slate-50 p-8 rounded-3xl border border-slate-100 max-w-2xl mx-auto shadow-inner">
+                    <div className="flex items-center justify-center gap-16 mt-12 bg-slate-50 p-8 rounded-3xl border border-slate-100 max-w-3xl mx-auto shadow-inner">
                       <div className="text-center">
                         <p className="text-5xl font-black text-slate-900">+0.15</p>
                         <p className="text-[11px] text-slate-400 font-extrabold uppercase tracking-widest mt-2">
@@ -364,6 +575,17 @@ export default function JudgmentLoopPage() {
                           decision density
                         </p>
                       </div>
+                      {currentCycle > 1 && (
+                        <>
+                          <div className="h-16 w-px bg-slate-200" />
+                          <div className="text-center">
+                            <p className="text-5xl font-black text-amber-600">{currentCycle}</p>
+                            <p className="text-[11px] text-slate-400 font-extrabold uppercase tracking-widest mt-2">
+                              cycles completed
+                            </p>
+                          </div>
+                        </>
+                      )}
                     </div>
                     {constraintRule && (
                       <div className="mt-10 mx-auto max-w-xl rounded-2xl bg-primary/5 border border-primary/10 p-8 text-lg text-slate-900 font-bold shadow-sm relative overflow-hidden group">
@@ -417,8 +639,14 @@ export default function JudgmentLoopPage() {
                             Step {activeStep + 1}: {STEPS[activeStep].label}
                           </h2>
                           <div className="bg-primary/10 text-primary text-[10px] font-black px-3 py-1 rounded-full border border-primary/20 uppercase tracking-widest">
-                            {activeStep + 1} / 6
+                            {activeStep + 1} / 5
                           </div>
+                          {currentCycle > 1 && (
+                            <div className="bg-amber-100 text-amber-700 text-[10px] font-black px-3 py-1 rounded-full border border-amber-200 uppercase tracking-widest flex items-center gap-1">
+                              <RefreshCw className="h-3 w-3" />
+                              Cycle {currentCycle}
+                            </div>
+                          )}
                         </div>
                         <p className="text-slate-600 text-xl mt-2 font-semibold">
                           {STEPS[activeStep].description}
@@ -933,28 +1161,177 @@ export default function JudgmentLoopPage() {
                       </div>
                     )}
 
+                    {/* Cycle Choice Dialog for partial decisions */}
+                    {showCycleChoice && (
+                      <FadeIn>
+                        <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-8 space-y-6">
+                          <div className="flex items-center gap-3">
+                            <div className="bg-amber-100 p-2 rounded-xl">
+                              <AlertTriangle className="h-6 w-6 text-amber-600" />
+                            </div>
+                            <div>
+                              <h3 className="text-lg font-extrabold text-slate-900">
+                                Partial Decision — What Next?
+                              </h3>
+                              <p className="text-sm text-slate-500 font-medium">
+                                The output was partially acceptable. Choose how to proceed.
+                              </p>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 gap-4">
+                            <button
+                              onClick={handleCycleRetry}
+                              className="rounded-2xl border-2 border-slate-200 bg-white p-6 text-left hover:border-primary hover:bg-primary/5 transition-all group cursor-pointer"
+                            >
+                              <RefreshCw className="h-8 w-8 text-slate-400 group-hover:text-primary mb-3 transition-colors" />
+                              <p className="font-extrabold text-slate-900 text-lg">
+                                Retry with New AI
+                              </p>
+                              <p className="text-sm text-slate-500 font-medium mt-1">
+                                Go back to Execute step with a fresh AI attempt
+                              </p>
+                            </button>
+                            <button
+                              onClick={handleCycleContinue}
+                              className="rounded-2xl border-2 border-slate-200 bg-white p-6 text-left hover:border-emerald-500 hover:bg-emerald-50 transition-all group cursor-pointer"
+                            >
+                              <Briefcase className="h-8 w-8 text-slate-400 group-hover:text-emerald-500 mb-3 transition-colors" />
+                              <p className="font-extrabold text-slate-900 text-lg">
+                                Continue to Portfolio
+                              </p>
+                              <p className="text-sm text-slate-500 font-medium mt-1">
+                                Accept this partial result and generate portfolio evidence
+                              </p>
+                            </button>
+                          </div>
+                        </div>
+                      </FadeIn>
+                    )}
+
+                    {/* Cycle History Panel in Prove It step */}
+                    {activeStep === 4 && cycleHistory.length > 0 && (
+                      <div className="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+                        <button
+                          onClick={() => setShowCycleHistory(!showCycleHistory)}
+                          className="w-full flex items-center justify-between p-5 hover:bg-slate-100 transition-colors cursor-pointer"
+                        >
+                          <div className="flex items-center gap-3">
+                            <History className="h-5 w-5 text-slate-400" />
+                            <span className="text-sm font-extrabold text-slate-700 uppercase tracking-widest">
+                              Cycle History ({cycleHistory.length}{" "}
+                              {cycleHistory.length === 1 ? "previous cycle" : "previous cycles"})
+                            </span>
+                          </div>
+                          {showCycleHistory ? (
+                            <ChevronUp className="h-5 w-5 text-slate-400" />
+                          ) : (
+                            <ChevronDown className="h-5 w-5 text-slate-400" />
+                          )}
+                        </button>
+                        {showCycleHistory && (
+                          <div className="border-t border-slate-200 divide-y divide-slate-200">
+                            {cycleHistory.map((cyc) => (
+                              <div key={cyc.cycle} className="p-5 space-y-3">
+                                <div className="flex items-center gap-3">
+                                  <Badge
+                                    variant="outline"
+                                    className="text-[10px] font-black uppercase tracking-widest"
+                                  >
+                                    Cycle {cyc.cycle}
+                                  </Badge>
+                                  <Badge
+                                    variant={cyc.decision === "reject" ? "destructive" : "warning"}
+                                    className="text-[10px] uppercase font-bold tracking-widest"
+                                  >
+                                    {cyc.decision}
+                                  </Badge>
+                                  <span className="text-[11px] text-slate-400 font-bold">
+                                    {cyc.aiModel}
+                                  </span>
+                                </div>
+                                <p className="text-sm text-slate-600 font-medium italic">
+                                  {cyc.reasoning}
+                                </p>
+                                {cyc.constraintRule && (
+                                  <p className="text-sm text-primary font-bold border-l-2 border-primary/20 pl-3">
+                                    &ldquo;{cyc.constraintRule}&rdquo;
+                                  </p>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     {/* Navigation */}
                     <div className="flex items-center justify-between pt-10 border-t border-slate-100">
                       <Button
                         variant="ghost"
                         className="rounded-xl text-slate-500 hover:bg-slate-100 px-8 h-12 font-bold transition-all"
-                        onClick={() =>
-                          activeStep > 0 ? setActiveStep(activeStep - 1) : resetLoop()
+                        onClick={() => {
+                          if (activeStep === 0) {
+                            resetLoop();
+                          } else if (activeStep === 1 && currentCycle > 1) {
+                            // During retry, cancel goes back to step 3 read-only or resets
+                            resetLoop();
+                          } else {
+                            setActiveStep(activeStep - 1);
+                          }
+                        }}
+                        aria-label={
+                          activeStep === 0
+                            ? "Cancel loop"
+                            : activeStep === 1 && currentCycle > 1
+                              ? "Cancel retry"
+                              : "Go back to previous step"
                         }
-                        aria-label={activeStep === 0 ? "Cancel loop" : "Go back to previous step"}
                       >
-                        {activeStep === 0 ? "Cancel" : "Back"}
+                        {activeStep === 0
+                          ? "Cancel"
+                          : activeStep === 1 && currentCycle > 1
+                            ? "Cancel Retry"
+                            : "Back"}
                       </Button>
-                      <Button
-                        variant="primary"
-                        className="rounded-2xl shadow-xl shadow-primary/20 px-12 h-14 text-lg font-extrabold transition-all"
-                        onClick={handleNext}
-                        disabled={!canAdvance()}
-                        aria-label={activeStep === 4 ? "Complete judgment loop" : "Go to next step"}
-                      >
-                        {activeStep === 4 ? "Complete Loop" : "Continue"}
-                        <ChevronRight className="h-6 w-6 ml-2" aria-hidden="true" />
-                      </Button>
+                      {!showCycleChoice && (
+                        <Button
+                          variant="primary"
+                          className="rounded-2xl shadow-xl shadow-primary/20 px-12 h-14 text-lg font-extrabold transition-all"
+                          onClick={activeStep === 0 && !loopId ? handleBeginLoop : handleNext}
+                          disabled={!canAdvance()}
+                          aria-label={
+                            activeStep === 4
+                              ? "Complete judgment loop"
+                              : activeStep === 3
+                                ? decision === "reject"
+                                  ? "Retry with AI"
+                                  : decision === "accept"
+                                    ? "Continue to Portfolio"
+                                    : "Choose next step"
+                                : "Go to next step"
+                          }
+                        >
+                          {submitting && (
+                            <Loader2 className="h-5 w-5 mr-2 animate-spin" aria-hidden="true" />
+                          )}
+                          {activeStep === 4
+                            ? "Complete Loop"
+                            : activeStep === 3
+                              ? decision === "reject"
+                                ? "Retry with AI"
+                                : decision === "accept"
+                                  ? "Continue to Portfolio"
+                                  : "Choose Next Step..."
+                              : activeStep === 0 && !loopId
+                                ? "Submit Intent & Continue"
+                                : "Continue"}
+                          {activeStep === 3 && decision === "reject" ? (
+                            <RefreshCw className="h-5 w-5 ml-2" aria-hidden="true" />
+                          ) : (
+                            <ChevronRight className="h-6 w-6 ml-2" aria-hidden="true" />
+                          )}
+                        </Button>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
@@ -978,70 +1355,125 @@ export default function JudgmentLoopPage() {
                   variant="secondary"
                   className="bg-primary/10 text-primary border-primary/20 font-extrabold px-3 py-1 text-[10px] uppercase tracking-widest"
                 >
-                  {completedLoops.length} recent loops
+                  {completedLoopsLoading ? "..." : completedLoopsData.length} recent loops
                 </Badge>
               </div>
             </CardHeader>
             <CardContent className="p-0">
-              <div className="divide-y divide-slate-50">
-                {completedLoops.map((loop) => (
-                  <div
-                    key={loop.id}
-                    className="p-8 hover:bg-slate-50 transition-all duration-300 cursor-pointer group"
+              {completedLoopsLoading ? (
+                <div className="flex items-center justify-center py-16">
+                  <Loader2 className="h-8 w-8 animate-spin text-slate-300" />
+                  <span className="ml-3 text-sm text-slate-400 font-medium">
+                    Loading completed loops...
+                  </span>
+                </div>
+              ) : completedLoopsError ? (
+                <div className="flex flex-col items-center justify-center py-16 gap-3">
+                  <AlertTriangle className="h-8 w-8 text-amber-400" />
+                  <p className="text-sm text-slate-500 font-medium">{completedLoopsError}</p>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="text-primary font-bold"
+                    onClick={fetchCompletedLoops}
                   >
-                    <div className="flex items-start justify-between gap-8">
-                      <div className="flex-1 min-w-0">
-                        <p className="text-lg font-bold text-slate-900 group-hover:text-primary transition-colors tracking-tight leading-snug">
-                          {loop.intent}
-                        </p>
-                        <p className="text-sm text-slate-500 mt-2 font-semibold italic border-l-2 border-slate-100 pl-4 py-1">
-                          &ldquo;{loop.constraint}&rdquo;
-                        </p>
-                        <div className="flex items-center gap-3 mt-5">
-                          <Badge
-                            variant="outline"
-                            className="text-[10px] text-slate-400 border-slate-200 font-bold uppercase tracking-widest"
-                          >
-                            {loop.aiModel}
-                          </Badge>
-                          <Badge
-                            variant={loop.decision === "reject" ? "destructive" : "warning"}
-                            className="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5"
-                          >
-                            {loop.decision}
-                          </Badge>
-                          {loop.supervisor && (
-                            <span className="inline-flex items-center gap-2 text-[11px] text-emerald-600 font-bold bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
-                              <UserCheck className="h-3.5 w-3.5" />
-                              {loop.supervisor}
-                            </span>
+                    <RefreshCw className="h-4 w-4 mr-1" /> Retry
+                  </Button>
+                </div>
+              ) : completedLoopsData.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-16 gap-2">
+                  <History className="h-8 w-8 text-slate-300" />
+                  <p className="text-sm text-slate-400 font-medium">
+                    No completed loops yet. Start your first Judgment Loop above.
+                  </p>
+                </div>
+              ) : (
+                <div className="divide-y divide-slate-50">
+                  {completedLoopsData.map((loop) => (
+                    <div
+                      key={loop.id}
+                      className="p-8 hover:bg-slate-50 transition-all duration-300 cursor-pointer group"
+                    >
+                      <div className="flex items-start justify-between gap-8">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-lg font-bold text-slate-900 group-hover:text-primary transition-colors tracking-tight leading-snug">
+                            {loop.intent}
+                          </p>
+                          {loop.constraint && (
+                            <p className="text-sm text-slate-500 mt-2 font-semibold italic border-l-2 border-slate-100 pl-4 py-1">
+                              &ldquo;{loop.constraint}&rdquo;
+                            </p>
                           )}
+                          <div className="flex items-center gap-3 mt-5">
+                            {loop.aiModel && (
+                              <Badge
+                                variant="outline"
+                                className="text-[10px] text-slate-400 border-slate-200 font-bold uppercase tracking-widest"
+                              >
+                                {loop.aiModel}
+                              </Badge>
+                            )}
+                            {loop.decision && (
+                              <Badge
+                                variant={loop.decision === "reject" ? "destructive" : "warning"}
+                                className="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5"
+                              >
+                                {loop.decision}
+                              </Badge>
+                            )}
+                            {loop.supervisor && (
+                              <span className="inline-flex items-center gap-2 text-[11px] text-emerald-600 font-bold bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                                <UserCheck className="h-3.5 w-3.5" />
+                                {loop.supervisor}
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                      <div className="text-right shrink-0 space-y-3">
-                        <div className="flex items-center justify-end gap-2 text-2xl font-black text-slate-900">
-                          <Timer className="h-5 w-5 text-primary" />+{loop.monthsCompressed}mo
-                        </div>
-                        <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-bold justify-end uppercase tracking-tighter">
-                          <Clock className="h-3.5 w-3.5" />
-                          {loop.completedAt}
-                        </div>
-                        <div
-                          className="flex justify-end gap-1 pt-3"
-                          aria-label="Progress completion score"
-                        >
-                          {[1, 2, 3, 4, 5, 6].map((s) => (
-                            <div
-                              key={s}
-                              className="h-1.5 w-4 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/20"
-                            />
-                          ))}
+                        <div className="text-right shrink-0 space-y-3">
+                          <div className="flex items-center justify-end gap-2 text-2xl font-black text-slate-900">
+                            <Timer className="h-5 w-5 text-primary" />+
+                            {loop.monthsCompressed != null ? `${loop.monthsCompressed}mo` : "—"}
+                          </div>
+                          <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-bold justify-end uppercase tracking-tighter">
+                            <Clock className="h-3.5 w-3.5" />
+                            {formatRelativeTime(loop.completedAt)}
+                          </div>
+                          <div
+                            className="flex justify-end gap-1 pt-3"
+                            aria-label="Progress completion score"
+                          >
+                            {[1, 2, 3, 4, 5, 6].map((s) => {
+                              const stepKeys: string[] = [
+                                "intent_statement",
+                                "ai_execution",
+                                "decision_log",
+                                "output_critique",
+                                "supervised_review",
+                                "portfolio_evidence",
+                              ];
+                              const isStepCompleted =
+                                loop.completedSteps &&
+                                loop.completedSteps.includes(
+                                  stepKeys[s - 1] as (typeof loop.completedSteps)[number]
+                                );
+                              return (
+                                <div
+                                  key={s}
+                                  className={`h-1.5 w-4 rounded-full shadow-sm ${
+                                    isStepCompleted
+                                      ? "bg-emerald-500 shadow-emerald-500/20"
+                                      : "bg-slate-200"
+                                  }`}
+                                />
+                              );
+                            })}
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </CardContent>
           </Card>
         </FadeIn>

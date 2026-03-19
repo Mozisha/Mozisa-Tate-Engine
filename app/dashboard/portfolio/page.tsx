@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,92 +15,82 @@ import {
   Zap,
 } from "lucide-react";
 import { PageTransition, FadeIn, StaggerContainer, StaggerItem } from "@/components/motion";
-
-const portfolioStats = [
-  {
-    label: "Months Compressed",
-    value: "4.7",
-    description: "of junior experience",
-    icon: Timer,
-    gradient: "from-rose-500 to-pink-600",
-  },
-  {
-    label: "Avg Decision Density",
-    value: "8.2x",
-    description: "vs baseline",
-    icon: Zap,
-    gradient: "from-cyan-500 to-blue-600",
-  },
-  {
-    label: "Completed Loop Cycles",
-    value: "42",
-    description: "Full 6-step loops",
-    icon: TrendingUp,
-    gradient: "from-purple-500 to-violet-600",
-  },
-  {
-    label: "Mentor Sign-offs",
-    value: "18",
-    icon: CheckCircle2,
-    gradient: "from-emerald-500 to-teal-600",
-  },
-];
-
-const portfolioEntries = [
-  {
-    id: "1",
-    constraint:
-      "Always consider M-Pesa/MTN MoMo as primary payment rails in African fintech contexts",
-    recognition: "Output assumed Western banking model",
-    quality_score: 8,
-    mentor_signed: true,
-    tags: ["fintech", "payments"],
-    date: "11 Mar 2026",
-    months_compressed: 0.15,
-  },
-  {
-    id: "2",
-    constraint: "Include offline-first capabilities for Sub-Saharan deployment contexts",
-    recognition: "Cloud-first architecture ignored connectivity challenges",
-    quality_score: 9,
-    mentor_signed: true,
-    tags: ["architecture", "infrastructure"],
-    date: "10 Mar 2026",
-    months_compressed: 0.18,
-  },
-  {
-    id: "3",
-    constraint: "Consider load shedding when designing SA infrastructure",
-    recognition: "Power stability assumed for always-on services",
-    quality_score: 9,
-    mentor_signed: true,
-    tags: ["infrastructure", "south-africa"],
-    date: "9 Mar 2026",
-    months_compressed: 0.2,
-  },
-  {
-    id: "4",
-    constraint: "Apply PPP adjustments for African market pricing",
-    recognition: "USD-only pricing model proposed",
-    quality_score: 8,
-    mentor_signed: false,
-    tags: ["pricing", "business-model"],
-    date: "8 Mar 2026",
-    months_compressed: 0.14,
-  },
-  {
-    id: "5",
-    constraint: "Default to multilingual support for African-facing products",
-    recognition: "English-only UI for multilingual market",
-    quality_score: 7,
-    mentor_signed: false,
-    tags: ["ux", "localisation"],
-    date: "7 Mar 2026",
-    months_compressed: 0.12,
-  },
-];
+import { useAuth } from "@/lib/auth-context";
+import { api } from "@/lib/api";
+import { PortfolioSkeleton } from "@/components/skeletons";
+import type { Portfolio, PortfolioEntry } from "@/types";
 
 export default function PortfolioPage() {
+  const { user } = useAuth();
+  const [portfolio, setPortfolio] = useState<Portfolio | null>(null);
+  const [entries, setEntries] = useState<PortfolioEntry[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user?.id) return;
+
+    async function fetchData() {
+      setLoading(true);
+      try {
+        const [portfolioData, entriesData] = await Promise.all([
+          api.get<Portfolio>(`/portfolio/${user!.id}`),
+          api.get<PortfolioEntry[]>(`/portfolio/${user!.id}/entries`),
+        ]);
+        setPortfolio(portfolioData);
+        setEntries(entriesData);
+      } catch (error) {
+        console.error("Failed to fetch portfolio data:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
+
+  const monthsCompressed = portfolio?.totalMonthsCompressed ?? 0;
+  const targetMonths = 18;
+  const compressionPercent = Math.round((monthsCompressed / targetMonths) * 100);
+
+  const portfolioStats = [
+    {
+      label: "Months Compressed",
+      value: String(monthsCompressed),
+      description: "of junior experience",
+      icon: Timer,
+      gradient: "from-rose-500 to-pink-600",
+    },
+    {
+      label: "Avg Decision Density",
+      value: `${portfolio?.averageDecisionDensity ?? 0}x`,
+      description: "vs baseline",
+      icon: Zap,
+      gradient: "from-cyan-500 to-blue-600",
+    },
+    {
+      label: "Completed Loop Cycles",
+      value: String(portfolio?.completedLoopCycles ?? 0),
+      description: "Full 6-step loops",
+      icon: TrendingUp,
+      gradient: "from-purple-500 to-violet-600",
+    },
+    {
+      label: "Mentor Sign-offs",
+      value: String(portfolio?.mentorSignoffs ?? 0),
+      icon: CheckCircle2,
+      gradient: "from-emerald-500 to-teal-600",
+    },
+  ];
+
+  if (loading) {
+    return (
+      <PageTransition>
+        <PortfolioSkeleton />
+      </PageTransition>
+    );
+  }
+
   return (
     <PageTransition>
       <div className="space-y-6">
@@ -182,27 +173,29 @@ export default function PortfolioPage() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-3xl font-bold text-primary">4.7</p>
-                  <p className="text-sm text-muted-foreground">of 18 months target</p>
+                  <p className="text-3xl font-bold text-primary">{monthsCompressed}</p>
+                  <p className="text-sm text-muted-foreground">of {targetMonths} months target</p>
                 </div>
               </div>
               <div
                 className="h-4 rounded-full bg-muted overflow-hidden"
                 role="progressbar"
-                aria-valuenow={4.7}
+                aria-valuenow={monthsCompressed}
                 aria-valuemin={0}
-                aria-valuemax={18}
+                aria-valuemax={targetMonths}
                 aria-label="Experience compression progress"
               >
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-rose-500 to-pink-600 transition-all"
-                  style={{ width: `${(4.7 / 18) * 100}%` }}
+                  style={{ width: `${(monthsCompressed / targetMonths) * 100}%` }}
                 />
               </div>
               <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
                 <span>0 months</span>
-                <span className="font-medium text-primary">26% of 18-month target</span>
-                <span>18 months</span>
+                <span className="font-medium text-primary">
+                  {compressionPercent}% of {targetMonths}-month target
+                </span>
+                <span>{targetMonths} months</span>
               </div>
             </CardContent>
           </Card>
@@ -222,12 +215,12 @@ export default function PortfolioPage() {
                     High-quality constraints eligible for portfolio inclusion (score ≥ 7)
                   </CardDescription>
                 </div>
-                <Badge variant="secondary">{portfolioEntries.length} entries</Badge>
+                <Badge variant="secondary">{entries.length} entries</Badge>
               </div>
             </CardHeader>
             <CardContent>
               <StaggerContainer className="space-y-3">
-                {portfolioEntries.map((entry) => (
+                {entries.map((entry) => (
                   <StaggerItem key={entry.id}>
                     <div
                       className="group flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4 hover:bg-secondary transition-all duration-300 cursor-pointer shadow-sm"
@@ -263,15 +256,15 @@ export default function PortfolioPage() {
                             aria-hidden="true"
                           />
                           <span className="text-[11px] font-semibold text-primary group-hover:text-surface">
-                            {entry.quality_score}/10
+                            {entry.qualityScore}/10
                           </span>
                         </div>
                         <div className="flex items-center justify-end gap-1 text-[11px] text-rose-600 group-hover:text-white font-medium">
                           <Timer className="h-3 w-3" aria-hidden="true" />
-                          {entry.months_compressed}mo
+                          {entry.monthsCompressed}mo
                         </div>
                         <div className="flex items-center gap-1 text-xs justify-end">
-                          {entry.mentor_signed ? (
+                          {entry.mentorSigned ? (
                             <Badge
                               variant="success"
                               className="gap-1 px-2 py-0.5 group-hover:bg-white/20 group-hover:text-white"

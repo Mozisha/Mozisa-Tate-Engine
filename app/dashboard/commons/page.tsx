@@ -1,10 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Globe, Search, Shield, Upload, Eye, BookOpen, AlertTriangle } from "lucide-react";
+import { Globe, Search, Shield, Upload, Eye, BookOpen, AlertTriangle, Loader2 } from "lucide-react";
 import {
   PageTransition,
   FadeIn,
@@ -12,49 +13,10 @@ import {
   StaggerItem,
   ScaleIn,
 } from "@/components/motion";
-
-const commonsConstraints = [
-  {
-    id: "1",
-    rule: "Always consider mobile money platforms as primary payment infrastructure in African fintech contexts",
-    tags: ["fintech", "payments", "mobile-money"],
-    contributors: 14,
-    quality_avg: 8.5,
-    region: "Pan-African",
-  },
-  {
-    id: "2",
-    rule: "Design for intermittent connectivity as the default, not the exception, in Sub-Saharan deployments",
-    tags: ["infrastructure", "offline-first", "resilience"],
-    contributors: 11,
-    quality_avg: 8.9,
-    region: "Sub-Saharan",
-  },
-  {
-    id: "3",
-    rule: "Include local data protection laws (POPIA, NDPR, DPA) alongside GDPR in compliance outputs",
-    tags: ["compliance", "privacy", "data-protection"],
-    contributors: 9,
-    quality_avg: 8.2,
-    region: "Pan-African",
-  },
-  {
-    id: "4",
-    rule: "Account for youth demographic (median age ~19) when designing African market UX",
-    tags: ["ux", "demographics", "mobile-first"],
-    contributors: 7,
-    quality_avg: 7.8,
-    region: "Pan-African",
-  },
-  {
-    id: "5",
-    rule: "Factor in informal economy dynamics when modeling African business processes",
-    tags: ["business-model", "economics", "informal-economy"],
-    contributors: 6,
-    quality_avg: 8.1,
-    region: "Pan-African",
-  },
-];
+import { api } from "@/lib/api";
+import { useToast } from "@/lib/toast-context";
+import { CommonsSkeleton } from "@/components/skeletons";
+import type { CommonsConstraint, CommonsStats } from "@/types";
 
 const avatarColors = [
   "bg-primary",
@@ -64,25 +26,71 @@ const avatarColors = [
   "bg-rose-500",
 ];
 
-const statCards = [
-  {
-    value: "1,847",
-    label: "Total Constraints",
-    gradient: "from-primary to-primary/70",
-  },
-  {
-    value: "23",
-    label: "Contributing Organisations",
-    gradient: "from-emerald-500 to-emerald-400",
-  },
-  {
-    value: "8.3",
-    label: "Average Quality Score",
-    gradient: "from-amber-500 to-amber-400",
-  },
-];
-
 export default function CommonsPage() {
+  const { toast } = useToast();
+  const [constraints, setConstraints] = useState<CommonsConstraint[]>([]);
+  const [stats, setStats] = useState<CommonsStats | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [importingId, setImportingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const [constraintsData, statsData] = await Promise.all([
+          api.get<{ data: CommonsConstraint[] }>("/commons/constraints?page=1&limit=20"),
+          api.get<CommonsStats>("/commons/stats"),
+        ]);
+        setConstraints(constraintsData.data ?? []);
+        setStats(statsData);
+      } catch (error) {
+        console.error("Failed to fetch commons data:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
+
+  async function handleImport(id: string) {
+    setImportingId(id);
+    try {
+      await api.post(`/commons/constraints/${id}/import`);
+      toast("Constraint imported to your library", "success");
+    } catch {
+      toast("Failed to import constraint", "error");
+    } finally {
+      setImportingId(null);
+    }
+  }
+
+  const statCards = stats
+    ? [
+        {
+          value: stats.totalConstraints.toLocaleString(),
+          label: "Total Constraints",
+          gradient: "from-primary to-primary/70",
+        },
+        {
+          value: String(stats.contributingOrganisations),
+          label: "Contributing Organisations",
+          gradient: "from-emerald-500 to-emerald-400",
+        },
+        {
+          value: String(stats.averageQualityScore),
+          label: "Average Quality Score",
+          gradient: "from-amber-500 to-amber-400",
+        },
+      ]
+    : [];
+
+  if (loading) {
+    return (
+      <PageTransition>
+        <CommonsSkeleton />
+      </PageTransition>
+    );
+  }
+
   return (
     <PageTransition>
       <div className="space-y-6">
@@ -177,7 +185,7 @@ export default function CommonsPage() {
             </CardHeader>
             <CardContent className="p-0">
               <StaggerContainer className="divide-y divide-slate-50">
-                {commonsConstraints.map((constraint) => (
+                {constraints.map((constraint) => (
                   <StaggerItem key={constraint.id}>
                     <div className="flex items-start justify-between gap-6 p-6 hover:bg-slate-50 transition-all duration-300 group">
                       <div className="flex-1 min-w-0">
@@ -206,7 +214,7 @@ export default function CommonsPage() {
                         <div className="flex items-center justify-end gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-primary" />
                           <span className="text-sm font-extrabold text-slate-900">
-                            {constraint.quality_avg}/10
+                            {constraint.qualityAvg}/10
                           </span>
                         </div>
                         <div className="flex items-center justify-end gap-2">
@@ -230,10 +238,16 @@ export default function CommonsPage() {
                           </p>
                         </div>
                         <button
-                          className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-slate-200 text-slate-400 hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all shadow-sm cursor-pointer"
+                          className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-slate-200 text-slate-400 hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all shadow-sm cursor-pointer disabled:opacity-50"
                           title="Import to library"
+                          disabled={importingId === constraint.id}
+                          onClick={() => handleImport(constraint.id)}
                         >
-                          <Eye className="h-4 w-4" />
+                          {importingId === constraint.id ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <Eye className="h-4 w-4" />
+                          )}
                         </button>
                       </div>
                     </div>

@@ -5,19 +5,43 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
 import Link from "next/link";
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { FadeIn, PageTransition } from "@/components/motion";
+import { useToast } from "@/lib/toast-context";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+const loginSchema = z.object({
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(1, "Password is required"),
+});
+
+type LoginForm = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const { login, loading: authLoading } = useAuth();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
+  const [serverError, setServerError] = useState<string | null>(null);
 
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    login(email, password);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginForm>({
+    resolver: zodResolver(loginSchema),
+  });
+
+  async function onSubmit(data: LoginForm) {
+    setServerError(null);
+    try {
+      await login(data.email, data.password);
+      toast("Welcome back!", "success");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Login failed. Please try again.";
+      setServerError(msg);
+      toast(msg, "error");
+    }
   }
 
   if (authLoading) {
@@ -57,7 +81,13 @@ export default function LoginPage() {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              {serverError && (
+                <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-100 text-sm font-bold text-red-600">
+                  {serverError}
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 <div className="space-y-2">
                   <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">
                     Email Address
@@ -65,11 +95,12 @@ export default function LoginPage() {
                   <Input
                     type="email"
                     placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="h-12 rounded-xl bg-slate-50 border-slate-100 focus-visible:bg-white focus-visible:ring-primary/20 font-bold"
+                    {...register("email")}
+                    className={`h-12 rounded-xl bg-slate-50 border-slate-100 focus-visible:bg-white focus-visible:ring-primary/20 font-bold ${errors.email ? "border-red-300 focus-visible:ring-red-200" : ""}`}
                   />
+                  {errors.email && (
+                    <p className="text-xs font-bold text-red-500 ml-1">{errors.email.message}</p>
+                  )}
                 </div>
                 <div className="space-y-2">
                   <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">
@@ -78,11 +109,12 @@ export default function LoginPage() {
                   <Input
                     type="password"
                     placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="h-12 rounded-xl bg-slate-50 border-slate-100 focus-visible:bg-white focus-visible:ring-primary/20 font-bold"
+                    {...register("password")}
+                    className={`h-12 rounded-xl bg-slate-50 border-slate-100 focus-visible:bg-white focus-visible:ring-primary/20 font-bold ${errors.password ? "border-red-300 focus-visible:ring-red-200" : ""}`}
                   />
+                  {errors.password && (
+                    <p className="text-xs font-bold text-red-500 ml-1">{errors.password.message}</p>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-between text-xs font-bold">
@@ -103,46 +135,18 @@ export default function LoginPage() {
                   variant="primary"
                   size="lg"
                   className="w-full h-14 rounded-2xl font-black shadow-xl shadow-primary/20"
-                  disabled={loading}
+                  disabled={isSubmitting}
                 >
-                  {loading ? "Signing in..." : "Sign In"}
+                  {isSubmitting ? "Signing in..." : "Sign In"}
                 </Button>
               </form>
-
-              <div className="relative my-8">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-100" />
-                </div>
-                <div className="relative flex justify-center text-[10px] font-black uppercase tracking-widest">
-                  <span className="bg-white px-4 text-slate-400">or continue with</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="rounded-2xl border-slate-100 hover:bg-slate-50 font-bold text-slate-600 h-12"
-                  onClick={() => login("demo@google.com", "demo")}
-                >
-                  Google
-                </Button>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="rounded-2xl border-slate-100 hover:bg-slate-50 font-bold text-slate-600 h-12"
-                  onClick={() => login("demo@microsoft.com", "demo")}
-                >
-                  Microsoft
-                </Button>
-              </div>
             </div>
           </FadeIn>
 
           <p className="text-center text-sm font-bold text-slate-500 mt-10">
             Don&apos;t have an account?{" "}
             <Link
-              href="/auth/signup"
+              href="/signup"
               className="text-primary hover:text-primary-hover transition-colors"
             >
               Get Started

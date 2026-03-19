@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
 import {
   ArrowRight,
   Shield,
@@ -77,7 +76,7 @@ export default function LandingPage() {
             </div>
           </Link>
           <div className="flex items-center gap-3">
-            <Link href="/auth/login">
+            <Link href="/login">
               <Button
                 variant="ghost"
                 className="text-slate-700 hover:text-slate-900 hover:bg-white/50 font-semibold"
@@ -85,7 +84,7 @@ export default function LandingPage() {
                 Sign In
               </Button>
             </Link>
-            <Link href="/auth/signup">
+            <Link href="/signup">
               <Button variant="secondary">Get Started</Button>
             </Link>
           </div>
@@ -111,7 +110,7 @@ export default function LandingPage() {
             expertise.
           </p>
           <div className="mt-10 flex items-center justify-center gap-4">
-            <Link href="/auth/signup">
+            <Link href="/signup">
               <Button
                 variant="secondary"
                 size="lg"
@@ -181,7 +180,7 @@ export default function LandingPage() {
                 desc: "The encoded constraint becomes a verified portfolio asset.",
                 icon: Award,
               },
-            ].map((item, index) => (
+            ].map((item) => (
               <div key={item.step} className="group relative z-10 w-full">
                 {/* Glow Effect */}
                 <div className="absolute -inset-0.5 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-[2rem] blur-lg opacity-0 group-hover:opacity-100 transition duration-500" />
@@ -248,7 +247,7 @@ export default function LandingPage() {
           </p>
 
           <div className="mt-10">
-            <Link href="/auth/signup">
+            <Link href="/signup">
               <Button
                 variant="primary"
                 size="lg"
