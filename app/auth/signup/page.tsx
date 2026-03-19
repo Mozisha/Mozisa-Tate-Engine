@@ -37,31 +37,31 @@ export default function SignupPage() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen flex items-center justify-center bg-[#D8EAFE] p-6 relative overflow-hidden">
+      <div className="min-h-screen flex items-center justify-center bg-[#D8EAFE] p-4 sm:p-6 relative overflow-hidden">
         {/* Background decorative dots */}
         <div className="absolute inset-0 bg-dots opacity-20 pointer-events-none" />
 
-        <div className="w-full max-w-[500px] relative z-10 py-12">
-          <Link href="/" className="flex items-center justify-center mb-10 group">
+        <div className="w-full max-w-[500px] relative z-10 py-8 sm:py-12">
+          <Link href="/" className="flex items-center justify-center mb-8 sm:mb-10 group">
             <Image
               src="/mozishaweb.svg"
               alt="Mozisha Logo"
-              width={160}
-              height={160}
-              className="transition-transform duration-300 group-hover:scale-105"
+              width={140}
+              height={140}
+              className="sm:w-[160px] transition-transform duration-300 group-hover:scale-105"
             />
           </Link>
 
           <FadeIn>
-            <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl shadow-blue-900/10 border border-white/50">
-              <div className="text-center mb-10">
-                <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+            <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl shadow-blue-900/10 border border-white/50">
+              <div className="text-center mb-8 sm:mb-10">
+                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                   Create account
                 </h1>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">
                       First Name
@@ -102,7 +102,7 @@ export default function SignupPage() {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">
                       Organisation
