@@ -371,7 +371,7 @@ export default function DashboardPage() {
           <CardContent className="relative">
             <StaggerContainer
               staggerDelay={0.08}
-              className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6"
+              className="flex flex-wrap items-center justify-between gap-4"
             >
               {[
                 { step: "Set Intents", count: 14, color: "bg-blue-100 text-blue-600" },
@@ -380,19 +380,26 @@ export default function DashboardPage() {
                 { step: "Output Critiques", count: 18, color: "bg-orange-100 text-orange-600" },
                 { step: "Supervised Reviews", count: 11, color: "bg-emerald-100 text-emerald-600" },
                 { step: "Portfolio Evidence", count: 8, color: "bg-rose-100 text-rose-600" },
-              ].map((item, i) => (
-                <StaggerItem key={item.step}>
-                  <div className="text-center group cursor-pointer">
-                    <div
-                      className={`mx-auto h-14 w-14 rounded-2xl ${item.color} flex items-center justify-center font-extrabold text-xl shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300`}
-                    >
-                      <AnimatedNumber value={String(item.count)} />
+              ].map((item, i, arr) => (
+                <div key={item.step} className="flex items-center gap-4 flex-1 min-w-[120px]">
+                  <StaggerItem className="flex-1">
+                    <div className="text-center group cursor-pointer">
+                      <div
+                        className={`mx-auto h-14 w-14 rounded-2xl ${item.color} flex items-center justify-center font-extrabold text-xl shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300`}
+                      >
+                        <AnimatedNumber value={String(item.count)} />
+                      </div>
+                      <p className="text-[11px] text-slate-500 mt-3 font-bold leading-tight uppercase tracking-tighter">
+                        {item.step}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-3 font-bold leading-tight uppercase tracking-tighter">
-                      {item.step}
-                    </p>
-                  </div>
-                </StaggerItem>
+                  </StaggerItem>
+                  {i < arr.length - 1 && (
+                    <div className="hidden sm:block text-slate-200 shrink-0">
+                      <ArrowUpRight className="h-5 w-5 rotate-45" />
+                    </div>
+                  )}
+                </div>
               ))}
             </StaggerContainer>
           </CardContent>
