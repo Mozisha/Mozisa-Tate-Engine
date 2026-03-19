@@ -13,7 +13,7 @@ export default function SettingsPage() {
       <div className="space-y-6 max-w-3xl">
         <div>
           <h1 className="text-2xl font-semibold">Settings</h1>
-          <p className="text-white/80 text-sm mt-1">
+          <p className="text-slate-500 text-sm mt-1">
             Manage your account, organisation, and privacy preferences
           </p>
         </div>

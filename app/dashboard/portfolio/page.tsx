@@ -107,7 +107,7 @@ export default function PortfolioPage() {
           <div className="flex items-start justify-between">
             <div>
               <h1 className="text-2xl font-semibold">Proof-of-Work Portfolio</h1>
-              <p className="text-white/80 text-sm mt-1">
+              <p className="text-slate-500 text-sm mt-1">
                 Your auditable evidence of compressed experience and AI orchestration skill
               </p>
             </div>

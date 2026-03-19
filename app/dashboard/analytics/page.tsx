@@ -65,7 +65,7 @@ export default function AnalyticsPage() {
         <FadeIn>
           <div>
             <h1 className="text-2xl font-semibold">Analytics</h1>
-            <p className="text-white/80 text-sm mt-1">
+            <p className="text-slate-500 text-sm mt-1">
               Track judgment growth, constraint density, and team performance
             </p>
           </div>
